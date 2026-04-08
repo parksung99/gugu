@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 gugu/
 .claude/
+cloudflared.exe
+*.egg-info/
+.DS_Store
