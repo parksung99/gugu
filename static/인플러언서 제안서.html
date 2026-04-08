@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GUGU. — 인플루언서 파트너 제안서</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0A0A0A;
+  --surface:#111;
+  --surface2:#181818;
+  --border:#222;
+  --border2:#2e2e2e;
+  --accent:#FF3B3B;
+  --accent2:#FF8A00;
+  --green:#22c55e;
+  --text:#F5F5F5;
+  --muted:#888;
+  --muted2:#555;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Noto Sans KR',sans-serif;
+  font-size:16px;
+  line-height:1.6;
+}
+
+/* ─── SLIDE BASE ─── */
+.slide{
+  min-height:100vh;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:80px 120px;
+  position:relative;
+  overflow:hidden;
+}
+.slide + .slide{border-top:1px solid var(--border)}
+
+/* NAV DOT */
+.nav-dots{
+  position:fixed;
+  right:32px;
+  top:50%;
+  transform:translateY(-50%);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  z-index:100;
+}
+.nav-dot{
+  width:8px;height:8px;
+  border-radius:50%;
+  background:var(--border2);
+  cursor:pointer;
+  transition:.3s;
+}
+.nav-dot.active{background:var(--accent);transform:scale(1.4)}
+
+/* PAGE NUM */
+.page-num{
+  position:absolute;
+  bottom:32px;right:48px;
+  font-size:13px;
+  color:var(--muted2);
+  font-weight:500;
+  letter-spacing:2px;
+}
+
+/* LOGO MARK */
+.logo-mark{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:22px;
+  letter-spacing:3px;
+  color:var(--text);
+  position:absolute;
+  top:40px;left:120px;
+  opacity:.6;
+}
+.logo-mark span{color:var(--accent)}
+
+/* ─── SLIDE 1 : COVER ─── */
+#s1{
+  background:var(--bg);
+  justify-content:center;
+  align-items:flex-start;
+}
+#s1 .bg-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,59,59,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,59,59,.04) 1px,transparent 1px);
+  background-size:64px 64px;
+}
+#s1 .bg-glow{
+  position:absolute;
+  top:-20%;right:-10%;
+  width:700px;height:700px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(255,59,59,.07) 0%,transparent 70%);
+}
+#s1 .cover-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,59,59,.1);
+  border:1px solid rgba(255,59,59,.25);
+  border-radius:24px;
+  padding:6px 16px;
+  font-size:13px;font-weight:600;
+  color:var(--accent);
+  letter-spacing:.5px;
+  margin-bottom:36px;
+  position:relative;z-index:1;
+}
+#s1 .cover-tag .dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--accent);
+  animation:blink 1.5s infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+#s1 h1{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:120px;
+  line-height:.9;
+  letter-spacing:6px;
+  position:relative;z-index:1;
+  margin-bottom:8px;
+}
+#s1 h1 .red{color:var(--accent)}
+#s1 .cover-sub{
+  font-size:22px;
+  font-weight:300;
+  color:var(--muted);
+  letter-spacing:4px;
+  position:relative;z-index:1;
+  margin-bottom:56px;
+  text-transform:uppercase;
+}
+#s1 .cover-tagline{
+  font-size:20px;
+  font-weight:500;
+  color:var(--text);
+  position:relative;z-index:1;
+  padding:20px 28px;
+  background:rgba(255,255,255,.04);
+  border-left:3px solid var(--accent);
+  border-radius:0 8px 8px 0;
+  max-width:520px;
+}
+#s1 .cover-tagline em{color:var(--accent);font-style:normal}
+#s1 .scroll-hint{
+  position:absolute;bottom:48px;left:120px;
+  display:flex;align-items:center;gap:10px;
+  font-size:13px;color:var(--muted2);
+  z-index:1;
+}
+#s1 .scroll-hint::before{
+  content:'';
+  width:32px;height:1px;background:var(--muted2);
+}
+
+/* ─── SECTION LABEL ─── */
+.sec-label{
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:3px;
+  color:var(--accent);
+  text-transform:uppercase;
+  margin-bottom:16px;
+  display:flex;align-items:center;gap:10px;
+}
+.sec-label::after{
+  content:'';flex:1;
+  height:1px;background:rgba(255,59,59,.2);
+  max-width:64px;
+}
+
+/* SLIDE TITLE */
+.slide-title{
+  font-size:52px;
+  font-weight:800;
+  letter-spacing:-2px;
+  line-height:1.1;
+  margin-bottom:12px;
+}
+.slide-title .accent{color:var(--accent)}
+.slide-title .orange{color:var(--accent2)}
+.slide-desc{
+  font-size:17px;
+  color:var(--muted);
+  font-weight:400;
+  margin-bottom:52px;
+  max-width:600px;
+  line-height:1.7;
+}
+
+/* ─── SLIDE 2 : PAIN ─── */
+#s2 .pain-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  max-width:900px;
+}
+.pain-item{
+  display:flex;align-items:flex-start;gap:16px;
+  background:var(--surface);
+  border:1px solid var(--border2);
+  border-radius:14px;
+  padding:22px 24px;
+  transition:.2s;
+}
+.pain-item:hover{border-color:#3a3a3a}
+.pain-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:42px;
+  color:rgba(255,59,59,.15);
+  line-height:1;
+  flex-shrink:0;
+  width:44px;
+  font-weight:400;
+}
+.pain-text h4{
+  font-size:16px;
+  font-weight:700;
+  margin-bottom:6px;
+  color:var(--text);
+}
+.pain-text p{font-size:14px;color:var(--muted);line-height:1.6}
+.pain-result{
+  display:flex;align-items:center;gap:16px;
+  margin-top:32px;
+  padding:20px 28px;
+  background:rgba(255,59,59,.07);
+  border:1px solid rgba(255,59,59,.2);
+  border-radius:12px;
+  max-width:900px;
+}
+.pain-result .icon{font-size:32px}
+.pain-result p{font-size:18px;font-weight:600}
+.pain-result p span{color:var(--accent)}
+
+/* ─── SLIDE 3 : MARKET ─── */
+#s3 .market-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+  max-width:1000px;
+  margin-bottom:40px;
+}
+.market-card{
+  background:var(--surface);
+  border:1px solid var(--border2);
+  border-radius:16px;
+  padding:28px 24px;
+  position:relative;
+  overflow:hidden;
+}
+.market-card::before{
+  content:'';
+  position:absolute;top:0;left:0;right:0;
+  height:3px;
+}
+.market-card.c1::before{background:var(--accent)}
+.market-card.c2::before{background:var(--accent2)}
+.market-card.c3::before{background:var(--green)}
+.market-card.c4::before{background:#3b82f6}
+.market-card .mk-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:48px;
+  letter-spacing:1px;
+  line-height:1;
+  margin-bottom:8px;
+}
+.market-card.c1 .mk-num{color:var(--accent)}
+.market-card.c2 .mk-num{color:var(--accent2)}
+.market-card.c3 .mk-num{color:var(--green)}
+.market-card.c4 .mk-num{color:#3b82f6}
+.market-card .mk-label{
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.5;
+  font-weight:500;
+}
+.market-note{
+  font-size:13px;
+  color:var(--muted2);
+  display:flex;align-items:center;gap:8px;
+}
+.market-note::before{content:'*';color:var(--muted2)}
+
+/* ─── SLIDE 4 : WHAT ─── */
+#s4 .what-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  max-width:900px;
+}
+.what-card{
+  background:var(--surface);
+  border:1px solid var(--border2);
+  border-radius:16px;
+  padding:28px;
+  display:flex;gap:20px;
+}
+.what-card.highlight{
+  border-color:rgba(255,59,59,.3);
+  background:rgba(255,59,59,.04);
+}
+.what-icon{
+  width:48px;height:48px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;flex-shrink:0;
+}
+.wi-red{background:rgba(255,59,59,.12)}
+.wi-orange{background:rgba(255,138,0,.12)}
+.wi-green{background:rgba(34,197,94,.12)}
+.wi-blue{background:rgba(59,130,246,.12)}
+.what-card h4{font-size:17px;font-weight:700;margin-bottom:8px}
+.what-card p{font-size:14px;color:var(--muted);line-height:1.65}
+
+/* ─── SLIDE 5 : COMPARE ─── */
+#s5 .compare-wrap{
+  display:grid;
+  grid-template-columns:1fr 80px 1fr;
+  gap:0;
+  max-width:960px;
+  align-items:start;
+}
+.compare-col{
+  background:var(--surface);
+  border:1px solid var(--border2);
+  border-radius:16px;
+  overflow:hidden;
+}
+.compare-col.gugu-col{
+  border-color:rgba(255,59,59,.35);
+  background:rgba(255,59,59,.04);
+}
+.compare-head{
+  padding:20px 24px;
+  border-bottom:1px solid var(--border2);
+  font-size:15px;font-weight:700;
+  display:flex;align-items:center;gap:10px;
+}
+.gugu-col .compare-head{color:var(--accent)}
+.compare-row{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:14px 24px;
+  border-bottom:1px solid var(--border);
+  font-size:14px;line-height:1.5;
+}
+.compare-row:last-child{border-bottom:none}
+.compare-row .icon{font-size:16px;flex-shrink:0;margin-top:1px}
+.compare-row.bad .icon{color:var(--accent)}
+.compare-row.good .icon{color:var(--green)}
+.compare-vs{
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:28px;
+  color:var(--muted2);
+  letter-spacing:2px;
+}
+
+/* ─── SLIDE 6 : SIMULATION ─── */
+#s6 .sim-layout{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:32px;
+  max-width:960px;
+  align-items:start;
+}
+.sim-left{}
+.sim-profile{
+  display:flex;align-items:center;gap:14px;
+  margin-bottom:28px;
+}
+.sim-av{
+  width:56px;height:56px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;font-weight:700;color:#fff;
+}
+.sim-profile h4{font-size:18px;font-weight:700}
+.sim-profile p{font-size:13px;color:var(--muted)}
+.sim-table{
+  background:var(--surface);
+  border:1px solid var(--border2);
+  border-radius:14px;
+  overflow:hidden;
+}
+.sim-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 20px;
+  border-bottom:1px solid var(--border);
+  font-size:15px;
+}
+.sim-row:last-child{border-bottom:none}
+.sim-row .k{color:var(--muted);font-size:14px}
+.sim-row .v{font-weight:700}
+.sim-row.total{
+  background:rgba(255,59,59,.06);
+  border-top:1px solid rgba(255,59,59,.2);
+}
+.sim-row.total .k{color:var(--text);font-size:15px}
+.sim-row.total .v{font-size:22px;color:var(--accent)}
+.sim-right{}
+.sim-bench{
+  background:var(--surface);
+  border:1px solid rgba(34,197,94,.25);
+  border-radius:14px;
+  padding:24px;
+  margin-bottom:20px;
+}
+.sim-bench h4{font-size:14px;font-weight:600;color:var(--green);margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.sim-bench p{font-size:15px;color:var(--text);line-height:1.7;font-weight:400}
+.sim-bench strong{color:var(--green)}
+.sim-year{
+  background:var(--surface);
+  border:1px solid var(--border2);
+  border-radius:14px;
+  overflow:hidden;
+}
+.sim-year-head{
+  padding:14px 20px;
+  background:rgba(255,59,59,.06);
+  border-bottom:1px solid var(--border2);
+  font-size:13px;font-weight:700;color:var(--accent);
+  letter-spacing:1px;
+}
+.sim-year-row{
+  display:grid;
+  grid-template-columns:80px 1fr 1fr;
+  gap:0;
+  border-bottom:1px solid var(--border);
+  font-size:14px;
+}
+.sim-year-row:last-child{border-bottom:none}
+.sim-year-row div{
+  padding:12px 16px;
+  border-right:1px solid var(--border);
+}
+.sim-year-row div:last-child{border-right:none}
+.sim-year-row .yr{font-weight:700;color:var(--muted)}
+.sim-year-row .rev{color:var(--accent2);font-weight:600}
+
+/* ─── SLIDE 7 : FEE ─── */
+#s7 .fee-layout{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:32px;
+  max-width:960px;
+}
+.fee-box{
+  background:var(--surface);
+  border:1px solid var(--border2);
+  border-radius:16px;
+  padding:32px;
+}
+.fee-highlight{
+  border-color:rgba(255,59,59,.3);
+  background:rgba(255,59,59,.04);
+}
+.fee-box h3{font-size:20px;font-weight:700;margin-bottom:24px}
+.fee-list{display:flex;flex-direction:column;gap:14px}
+.fee-item{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 18px;
+  background:var(--surface2);
+  border-radius:10px;
+  font-size:15px;
+}
+.fee-item .k{color:var(--muted);font-weight:500}
+.fee-item .v{font-weight:700}
+.fee-item .v.zero{color:var(--green)}
+.fee-item .v.red{color:var(--accent)}
+.fee-divider{height:1px;background:var(--border2);margin:8px 0}
+.fee-total{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:16px 18px;
+  background:rgba(255,59,59,.08);
+  border:1px solid rgba(255,59,59,.2);
+  border-radius:10px;
+  font-size:16px;
+  font-weight:700;
+  margin-top:8px;
+}
+.fee-total .v{font-size:22px;color:var(--accent)}
+.benefit-list{display:flex;flex-direction:column;gap:12px}
+.benefit-item{
+  display:flex;align-items:center;gap:14px;
+  font-size:15px;
+  padding:12px 18px;
+  background:var(--surface2);
+  border-radius:10px;
+}
+.benefit-item .bi{
+  width:32px;height:32px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;flex-shrink:0;
+}
+.fee-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,138,0,.12);
+  border:1px solid rgba(255,138,0,.25);
+  border-radius:24px;
+  padding:6px 16px;
+  font-size:13px;font-weight:600;
+  color:var(--accent2);
+  margin-bottom:20px;
+}
+
+/* ─── SLIDE 8 : PROCESS ─── */
+#s8 .process-wrap{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:0;
+  max-width:960px;
+  position:relative;
+}
+.process-wrap::before{
+  content:'';
+  position:absolute;
+  top:40px;left:10%;right:10%;
+  height:1px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2),var(--green),#3b82f6);
+  opacity:.3;
+}
+.process-step{
+  display:flex;flex-direction:column;align-items:center;
+  text-align:center;
+  padding:0 16px;
+  position:relative;
+}
+.step-circle{
+  width:80px;height:80px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;
+  margin-bottom:20px;
+  position:relative;z-index:1;
+  border:2px solid;
+  background:var(--bg);
+}
+.sc1{border-color:var(--accent);box-shadow:0 0 20px rgba(255,59,59,.15)}
+.sc2{border-color:var(--accent2);box-shadow:0 0 20px rgba(255,138,0,.15)}
+.sc3{border-color:var(--green);box-shadow:0 0 20px rgba(34,197,94,.15)}
+.sc4{border-color:#3b82f6;box-shadow:0 0 20px rgba(59,130,246,.15)}
+.step-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:13px;
+  letter-spacing:2px;
+  margin-bottom:10px;
+  opacity:.5;
+}
+.step-title{font-size:17px;font-weight:700;margin-bottom:10px}
+.step-desc{font-size:13px;color:var(--muted);line-height:1.65}
+.step-badge{
+  margin-top:14px;
+  font-size:12px;font-weight:600;
+  padding:5px 14px;border-radius:20px;
+}
+.sb1{background:rgba(255,59,59,.1);color:var(--accent)}
+.sb2{background:rgba(255,138,0,.1);color:var(--accent2)}
+.sb3{background:rgba(34,197,94,.1);color:var(--green)}
+.sb4{background:rgba(59,130,246,.1);color:#3b82f6}
+
+/* ─── SLIDE 9 : WHY NOW ─── */
+#s9 .why-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:20px;
+  max-width:960px;
+}
+.why-card{
+  background:var(--surface);
+  border:1px solid var(--border2);
+  border-radius:16px;
+  padding:32px 28px;
+  position:relative;
+  overflow:hidden;
+}
+.why-card::after{
+  content:'';
+  position:absolute;
+  bottom:-30px;right:-30px;
+  width:100px;height:100px;
+  border-radius:50%;
+  opacity:.05;
+}
+.wc1::after{background:var(--accent)}
+.wc2::after{background:var(--accent2)}
+.wc3::after{background:var(--green)}
+.why-card .wc-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:64px;
+  line-height:1;
+  margin-bottom:16px;
+  opacity:.15;
+}
+.wc1 .wc-num{color:var(--accent)}
+.wc2 .wc-num{color:var(--accent2)}
+.wc3 .wc-num{color:var(--green)}
+.why-card h4{font-size:19px;font-weight:700;margin-bottom:12px}
+.why-card p{font-size:14px;color:var(--muted);line-height:1.7}
+.why-card .wc-tag{
+  display:inline-block;
+  font-size:12px;font-weight:600;
+  padding:4px 12px;border-radius:20px;
+  margin-bottom:16px;
+}
+.wc1 .wc-tag{background:rgba(255,59,59,.1);color:var(--accent)}
+.wc2 .wc-tag{background:rgba(255,138,0,.1);color:var(--accent2)}
+.wc3 .wc-tag{background:rgba(34,197,94,.1);color:var(--green)}
+
+/* ─── SLIDE 10 : CTA ─── */
+#s10{
+  align-items:center;
+  text-align:center;
+}
+#s10 .bg-glow2{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:800px;height:800px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(255,59,59,.06) 0%,transparent 65%);
+}
+#s10 h2{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:88px;
+  letter-spacing:4px;
+  line-height:1;
+  position:relative;z-index:1;
+  margin-bottom:16px;
+}
+#s10 h2 .red{color:var(--accent)}
+#s10 .cta-sub{
+  font-size:20px;
+  color:var(--muted);
+  margin-bottom:56px;
+  position:relative;z-index:1;
+  font-weight:300;
+  letter-spacing:1px;
+}
+#s10 .cta-cards{
+  display:flex;gap:16px;justify-content:center;
+  margin-bottom:48px;
+  position:relative;z-index:1;
+}
+.cta-card{
+  background:var(--surface);
+  border:1px solid var(--border2);
+  border-radius:14px;
+  padding:24px 32px;
+  min-width:200px;
+  text-align:center;
+}
+.cta-card .cc-icon{font-size:28px;margin-bottom:10px}
+.cta-card .cc-label{font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:500}
+.cta-card .cc-val{font-size:15px;font-weight:700;color:var(--text)}
+#s10 .cta-tags{
+  display:flex;gap:12px;justify-content:center;
+  position:relative;z-index:1;
+  margin-bottom:48px;
+}
+.cta-tag{
+  padding:8px 20px;
+  border-radius:24px;
+  font-size:14px;font-weight:600;
+}
+.cta-tag.t1{background:rgba(34,197,94,.1);color:var(--green);border:1px solid rgba(34,197,94,.2)}
+.cta-tag.t2{background:rgba(255,138,0,.1);color:var(--accent2);border:1px solid rgba(255,138,0,.2)}
+.cta-tag.t3{background:rgba(255,59,59,.1);color:var(--accent);border:1px solid rgba(255,59,59,.2)}
+#s10 .cta-final{
+  font-size:16px;color:var(--muted2);
+  position:relative;z-index:1;
+  letter-spacing:.5px;
+}
+#s10 .logo-big{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:200px;
+  letter-spacing:16px;
+  position:absolute;
+  bottom:-40px;left:50%;
+  transform:translateX(-50%);
+  opacity:.025;
+  pointer-events:none;
+  white-space:nowrap;
+}
+
+/* PRINT */
+@media print{
+  .nav-dots{display:none}
+  .slide{page-break-after:always;min-height:100vh}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV DOTS -->
+<div class="nav-dots" id="navDots"></div>
+
+<!-- ─── SLIDE 1: COVER ─── -->
+<section class="slide" id="s1">
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+  <div class="logo-mark">GUGU<span>.</span></div>
+  <div class="cover-tag"><span class="dot"></span> 인플루언서 파트너 제안서 2026</div>
+  <h1>GU<span class="red">GU</span><br>.</h1>
+  <div class="cover-sub">Influencer Commerce Platform</div>
+  <div class="cover-tagline">
+    제품만 골라오세요.<br>
+    <em>나머지는 GUGU가 다 해드립니다.</em>
+  </div>
+  <div class="scroll-hint">스크롤하여 시작</div>
+  <div class="page-num">01 / 10</div>
+</section>
+
+<!-- ─── SLIDE 2: PAIN ─── -->
+<section class="slide" id="s2">
+  <div class="logo-mark">GUGU<span>.</span></div>
+  <div class="sec-label">The Problem</div>
+  <h2 class="slide-title">공구 한 번 열면<br><span class="accent">이런 일들이 생깁니다</span></h2>
+  <p class="slide-desc">팔로워는 수십만인데, 공구 운영 때문에 콘텐츠에 집중할 수 없는 현실</p>
+  <div class="pain-grid">
+    <div class="pain-item">
+      <div class="pain-num">01</div>
+      <div class="pain-text">
+        <h4>셀러 직접 협상</h4>
+        <p>브랜드사에 직접 연락, 샘플 받고, 가격 조율까지 며칠이 걸립니다</p>
+      </div>
+    </div>
+    <div class="pain-item">
+      <div class="pain-num">02</div>
+      <div class="pain-text">
+        <h4>카카오 오픈채팅 / 네이버 폼</h4>
+        <p>100명, 1,000명이 들어오면 관리가 안됩니다. 브랜드 이미지도 손상됩니다</p>
+      </div>
+    </div>
+    <div class="pain-item">
+      <div class="pain-num">03</div>
+      <div class="pain-text">
+        <h4>엑셀 주문 취합 & 수동 정산</h4>
+        <p>주문 하나씩 확인하고, 계좌이체 하나씩 보내는 데 하루가 사라집니다</p>
+      </div>
+    </div>
+    <div class="pain-item">
+      <div class="pain-num">04</div>
+      <div class="pain-text">
+        <h4>CS & 배송 직접 대응</h4>
+        <p>배송 지연, 오배송, 환불 요청까지 인플루언서가 직접 응대해야 합니다</p>
+      </div>
+    </div>
+  </div>
+  <div class="pain-result">
+    <div class="icon">⏰</div>
+    <p>공구 하나에 <span>3~4일이 사라집니다.</span> 이게 반복되면 공구를 포기하게 됩니다.</p>
+  </div>
+  <div class="page-num">02 / 10</div>
+</section>
+
+<!-- ─── SLIDE 3: MARKET ─── -->
+<section class="slide" id="s3">
+  <div class="logo-mark">GUGU<span>.</span></div>
+  <div class="sec-label">Market Size</div>
+  <h2 class="slide-title">시장은 지금<br><span class="orange">폭발적으로 성장 중</span></h2>
+  <p class="slide-desc">인플루언서 커머스는 더 이상 부업이 아닙니다. 검증된 시장입니다.</p>
+  <div class="market-grid">
+    <div class="market-card c1">
+      <div class="mk-num">28조</div>
+      <div class="mk-label">국내 인플루언서<br>커머스 시장 규모<br><span style="font-size:12px;color:#555">(2025, 나스미디어)</span></div>
+    </div>
+    <div class="market-card c2">
+      <div class="mk-num">1위</div>
+      <div class="mk-label">2026 마케팅<br>트렌드 키워드<br><span style="font-size:12px;color:#555">'공동구매' (피처링)</span></div>
+    </div>
+    <div class="market-card c3">
+      <div class="mk-num">17×</div>
+      <div class="mk-label">글로벌 이커머스 평균<br>대비 공구 전환율<br><span style="font-size:12px;color:#555">(화해 크리에이터 마켓)</span></div>
+    </div>
+    <div class="market-card c4">
+      <div class="mk-num">70%</div>
+      <div class="mk-label">Z세대 중 인플루언서<br>추천 제품 구매 경험<br><span style="font-size:12px;color:#555">(더에스엠씨그룹)</span></div>
+    </div>
+  </div>
+  <div class="market-note">공구는 이미 검증된 커머스 채널입니다. 지금 시작이 곧 선점입니다.</div>
+  <div class="page-num">03 / 10</div>
+</section>
+
+<!-- ─── SLIDE 4: WHAT ─── -->
+<section class="slide" id="s4">
+  <div class="logo-mark">GUGU<span>.</span></div>
+  <div class="sec-label">Solution</div>
+  <h2 class="slide-title">GUGU는<br><span class="accent">무엇을 해주나요?</span></h2>
+  <p class="slide-desc">인플루언서가 셀러를 데려오면, 나머지 모든 공구 운영을 GUGU가 처리합니다</p>
+  <div class="what-grid">
+    <div class="what-card highlight">
+      <div class="what-icon wi-red">🛍️</div>
+      <div>
+        <h4>공구 페이지 자동 생성</h4>
+        <p>제품명과 가격만 입력하면 세련된 전용 공구 페이지가 즉시 완성됩니다. 디자인 작업 불필요.</p>
+      </div>
+    </div>
+    <div class="what-card">
+      <div class="what-icon wi-orange">💰</div>
+      <div>
+        <h4>정산 완전 자동화</h4>
+        <p>공구 마감 후 수익이 자동 계산되어 정산됩니다. 엑셀도, 수동 계좌이체도 필요 없습니다.</p>
+      </div>
+    </div>
+    <div class="what-card">
+      <div class="what-icon wi-green">📦</div>
+      <div>
+        <h4>배송 & CS 대행</h4>
+        <p>주문 취합부터 배송 연결, CS 1차 응대까지 GUGU가 처리합니다. 인플루언서는 콘텐츠에만 집중하세요.</p>
+      </div>
+    </div>
+    <div class="what-card">
+      <div class="what-icon wi-blue">📊</div>
+      <div>
+        <h4>실시간 수익 대시보드</h4>
+        <p>참여 인원, 실시간 수익, 리뷰 현황을 한눈에 확인. 공구 성과를 데이터로 관리할 수 있습니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-num">04 / 10</div>
+</section>
+
+<!-- ─── SLIDE 5: COMPARE ─── -->
+<section class="slide" id="s5">
+  <div class="logo-mark">GUGU<span>.</span></div>
+  <div class="sec-label">Comparison</div>
+  <h2 class="slide-title">기존 방식 vs<br><span class="accent">GUGU</span></h2>
+  <p class="slide-desc">카카오 오픈채팅과 네이버 폼의 시대는 끝났습니다</p>
+  <div class="compare-wrap">
+    <div class="compare-col">
+      <div class="compare-head" style="color:var(--muted)">😓 기존 방식</div>
+      <div class="compare-row bad"><span class="icon">✕</span> 주문 취합 — 엑셀 수동 작업</div>
+      <div class="compare-row bad"><span class="icon">✕</span> 정산 — 계좌이체 하나씩</div>
+      <div class="compare-row bad"><span class="icon">✕</span> CS — 인플루언서가 직접 대응</div>
+      <div class="compare-row bad"><span class="icon">✕</span> 페이지 — 오픈채팅, 네이버 폼</div>
+      <div class="compare-row bad"><span class="icon">✕</span> 트래픽 — 내 팔로워만</div>
+      <div class="compare-row bad"><span class="icon">✕</span> 브랜드 이미지 — 아마추어적</div>
+    </div>
+    <div class="compare-vs">VS</div>
+    <div class="compare-col gugu-col">
+      <div class="compare-head">✨ GUGU</div>
+      <div class="compare-row good"><span class="icon">✓</span> 주문 취합 — 완전 자동화</div>
+      <div class="compare-row good"><span class="icon">✓</span> 정산 — 마감 후 자동 지급</div>
+      <div class="compare-row good"><span class="icon">✓</span> CS — GUGU 1차 대응</div>
+      <div class="compare-row good"><span class="icon">✓</span> 페이지 — 전문 플랫폼 수준</div>
+      <div class="compare-row good"><span class="icon">✓</span> 트래픽 — 팔로워 + 플랫폼 유저</div>
+      <div class="compare-row good"><span class="icon">✓</span> 브랜드 이미지 — 프로답게 유지</div>
+    </div>
+  </div>
+  <div class="page-num">05 / 10</div>
+</section>
+
+<!-- ─── SLIDE 6: SIMULATION ─── -->
+<section class="slide" id="s6">
+  <div class="logo-mark">GUGU<span>.</span></div>
+  <div class="sec-label">Revenue Simulation</div>
+  <h2 class="slide-title">실제로<br><span class="accent">얼마나 벌 수 있나요?</span></h2>
+  <div class="sim-layout">
+    <div class="sim-left">
+      <div class="sim-profile">
+        <div class="sim-av">예시</div>
+        <div>
+          <h4>팔로워 10만명 인플루언서</h4>
+          <p>뷰티 카테고리 기준</p>
+        </div>
+      </div>
+      <div class="sim-table">
+        <div class="sim-row"><span class="k">공구 1회 평균 참여자</span><span class="v">2,000명</span></div>
+        <div class="sim-row"><span class="k">평균 구매 금액</span><span class="v">35,000원</span></div>
+        <div class="sim-row"><span class="k">공구 1회 거래액</span><span class="v">7,000만원</span></div>
+        <div class="sim-row"><span class="k">인플루언서 마진 (20%)</span><span class="v">1,400만원</span></div>
+        <div class="sim-row"><span class="k">GUGU 수수료 (5%)</span><span class="v" style="color:var(--muted)">-350만원</span></div>
+        <div class="sim-row total"><span class="k">공구 1회 순수익</span><span class="v">1,050만원</span></div>
+        <div class="sim-row total" style="background:rgba(255,59,59,.1)"><span class="k" style="font-size:16px;font-weight:700">월 2회 진행 시 월 수익</span><span class="v" style="font-size:26px">2,100만원</span></div>
+      </div>
+    </div>
+    <div class="sim-right">
+      <div class="sim-bench">
+        <h4>📌 실제 벤치마크</h4>
+        <p>유사 인플루언서 공구 플랫폼에서<br><strong>상위 큐레이터 100명 이상이<br>각각 연 5,000만원 이상 수익 창출</strong></p>
+      </div>
+      <div class="sim-year">
+        <div class="sim-year-head">연도별 GUGU 전체 수익 예상</div>
+        <div class="sim-year-row">
+          <div class="yr">1년차</div>
+          <div style="color:var(--muted);font-size:13px">인플루언서 50~100명</div>
+          <div class="rev">연 1~2억</div>
+        </div>
+        <div class="sim-year-row">
+          <div class="yr">2년차</div>
+          <div style="color:var(--muted);font-size:13px">인플루언서 200~300명</div>
+          <div class="rev">연 4~6억</div>
+        </div>
+        <div class="sim-year-row">
+          <div class="yr">3년차</div>
+          <div style="color:var(--muted);font-size:13px">인플루언서 500명+</div>
+          <div class="rev">연 10억+</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-num">06 / 10</div>
+</section>
+
+<!-- ─── SLIDE 7: FEE ─── -->
+<section class="slide" id="s7">
+  <div class="logo-mark">GUGU<span>.</span></div>
+  <div class="sec-label">Pricing & Benefits</div>
+  <h2 class="slide-title">수수료 구조 &<br><span class="accent">파트너 혜택</span></h2>
+  <div class="fee-layout">
+    <div class="fee-box fee-highlight">
+      <div class="fee-badge">💡 투명한 수수료 구조</div>
+      <h3>얼마나 내야 하나요?</h3>
+      <div class="fee-list">
+        <div class="fee-item"><span class="k">입점 비용</span><span class="v zero">0원</span></div>
+        <div class="fee-item"><span class="k">월 구독료</span><span class="v zero">0원</span></div>
+        <div class="fee-item"><span class="k">소비자 추가 부담</span><span class="v zero">0원</span></div>
+        <div class="fee-divider"></div>
+        <div class="fee-total"><span>판매가의 GUGU 수수료</span><span class="v">5%</span></div>
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin-top:16px;line-height:1.6">
+        공구가 성사될 때만 수수료가 발생합니다.<br>
+        판매 없으면 비용 없음. 리스크 제로입니다.
+      </p>
+    </div>
+    <div class="fee-box">
+      <h3>파트너 전용 혜택</h3>
+      <div class="benefit-list">
+        <div class="benefit-item"><div class="bi" style="background:rgba(255,59,59,.1)">🎨</div> 전용 인플루언서 프로필 페이지 제공</div>
+        <div class="benefit-item"><div class="bi" style="background:rgba(255,138,0,.1)">📊</div> 실시간 수익·참여 대시보드</div>
+        <div class="benefit-item"><div class="bi" style="background:rgba(34,197,94,.1)">💬</div> CS 1차 응대 완전 대행</div>
+        <div class="benefit-item"><div class="bi" style="background:rgba(59,130,246,.1)">🚀</div> GUGU 플랫폼 자체 트래픽 노출</div>
+        <div class="benefit-item"><div class="bi" style="background:rgba(168,85,247,.1)">📈</div> 팔로워 재구매율·성과 분석 리포트</div>
+        <div class="benefit-item" style="background:rgba(255,138,0,.06);border:1px solid rgba(255,138,0,.2);border-radius:10px;padding:14px 18px">
+          <div class="bi" style="background:rgba(255,138,0,.15)">⭐</div>
+          <div>
+            <div style="font-weight:700;color:var(--accent2)">초기 입점 파트너 특별 혜택</div>
+            <div style="font-size:13px;color:var(--muted)">수수료 3개월 면제 (한정)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-num">07 / 10</div>
+</section>
+
+<!-- ─── SLIDE 8: PROCESS ─── -->
+<section class="slide" id="s8">
+  <div class="logo-mark">GUGU<span>.</span></div>
+  <div class="sec-label">How It Works</div>
+  <h2 class="slide-title">공구 오픈,<br><span class="accent">딱 4단계면 끝</span></h2>
+  <p class="slide-desc">더 이상 공구 때문에 잠 못 자지 않아도 됩니다</p>
+  <div class="process-wrap">
+    <div class="process-step">
+      <div class="step-circle sc1">🤝</div>
+      <div class="step-num">STEP 01</div>
+      <div class="step-title">셀러 협상</div>
+      <div class="step-desc">팔로워에게 줄 수 있는 단독 특가를 직접 협상해오세요. 당신만이 만들 수 있는 가격입니다.</div>
+      <div class="step-badge sb1">인플루언서 담당</div>
+    </div>
+    <div class="process-step">
+      <div class="step-circle sc2">📝</div>
+      <div class="step-num">STEP 02</div>
+      <div class="step-title">제품 등록</div>
+      <div class="step-desc">제품명, 가격, 기간만 입력. 5분이면 끝. 공구 페이지는 자동으로 완성됩니다.</div>
+      <div class="step-badge sb2">5분 완료</div>
+    </div>
+    <div class="process-step">
+      <div class="step-circle sc3">📣</div>
+      <div class="step-num">STEP 03</div>
+      <div class="step-title">팔로워에게 공유</div>
+      <div class="step-desc">링크 하나만 공유하면 됩니다. GUGU 플랫폼 자체 트래픽도 함께 붙습니다.</div>
+      <div class="step-badge sb3">링크 하나로</div>
+    </div>
+    <div class="process-step">
+      <div class="step-circle sc4">💰</div>
+      <div class="step-num">STEP 04</div>
+      <div class="step-title">자동 정산</div>
+      <div class="step-desc">주문·배송·CS는 GUGU가 처리. 공구 마감 후 수익이 자동으로 들어옵니다.</div>
+      <div class="step-badge sb4">완전 자동</div>
+    </div>
+  </div>
+  <div class="page-num">08 / 10</div>
+</section>
+
+<!-- ─── SLIDE 9: WHY NOW ─── -->
+<section class="slide" id="s9">
+  <div class="logo-mark">GUGU<span>.</span></div>
+  <div class="sec-label">Why Now</div>
+  <h2 class="slide-title">왜 지금<br><span class="accent">GUGU인가요?</span></h2>
+  <p class="slide-desc">2026년, 인플루언서 커머스 시장의 세 가지 결정적 변화</p>
+  <div class="why-grid">
+    <div class="why-card wc1">
+      <div class="wc-num">01</div>
+      <div class="wc-tag">플랫폼 변화</div>
+      <h4>소비자들이 새로운 신뢰 채널을 찾고 있습니다</h4>
+      <p>2025년 하반기 대형 플랫폼 개인정보 유출 사태 이후 DAU 17.7% 감소. 소비자들이 인플루언서 기반의 신뢰 채널로 이동하고 있습니다.</p>
+    </div>
+    <div class="why-card wc2">
+      <div class="wc-num">02</div>
+      <div class="wc-tag">시장 검증</div>
+      <h4>공구는 이미 2026년 마케팅 키워드 1위입니다</h4>
+      <p>피처링 분석에서 '공동구매'가 전체 마케팅 검색량의 30%를 차지하며 1위를 기록. 시장은 이미 검증됐습니다.</p>
+    </div>
+    <div class="why-card wc3">
+      <div class="wc-num">03</div>
+      <div class="wc-tag">선점 타이밍</div>
+      <h4>유튜브, 틱톡, 네이버 모두 뛰어들고 있습니다</h4>
+      <p>유튜브 쇼핑 파트너 2만 5천명 돌파, 틱톡샵 글로벌 확장. 지금 선점하지 않으면 플랫폼들의 경쟁에 밀립니다.</p>
+    </div>
+  </div>
+  <div class="page-num">09 / 10</div>
+</section>
+
+<!-- ─── SLIDE 10: CTA ─── -->
+<section class="slide" id="s10">
+  <div class="bg-glow2"></div>
+  <div class="logo-mark" style="opacity:.4;left:50%;transform:translateX(-50%)">GUGU<span>.</span></div>
+  <h2>지금 바로<br><span class="red">시작하세요</span></h2>
+  <p class="cta-sub">제품만 골라오세요. 나머지는 다 해드립니다.</p>
+  <div class="cta-cards">
+    <div class="cta-card">
+      <div class="cc-icon">🌐</div>
+      <div class="cc-label">파트너 신청</div>
+      <div class="cc-val">gugu.kr/partner</div>
+    </div>
+    <div class="cta-card">
+      <div class="cc-icon">💬</div>
+      <div class="cc-label">카카오톡 채널</div>
+      <div class="cc-val">@GUGU공식</div>
+    </div>
+    <div class="cta-card">
+      <div class="cc-icon">📧</div>
+      <div class="cc-label">이메일 문의</div>
+      <div class="cc-val">partner@gugu.kr</div>
+    </div>
+  </div>
+  <div class="cta-tags">
+    <div class="cta-tag t1">✓ 입점 무료</div>
+    <div class="cta-tag t2">✓ 월 구독료 없음</div>
+    <div class="cta-tag t3">✓ 팔릴 때만 수수료</div>
+  </div>
+  <p class="cta-final">초기 파트너 한정 — 수수료 3개월 면제 혜택 제공 중</p>
+  <div class="logo-big">GUGU.</div>
+  <div class="page-num">10 / 10</div>
+</section>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const navWrap = document.getElementById('navDots');
+
+slides.forEach((s, i) => {
+  const dot = document.createElement('div');
+  dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+  dot.title = `슬라이드 ${i+1}`;
+  dot.addEventListener('click', () => {
+    s.scrollIntoView({behavior:'smooth'});
+  });
+  navWrap.appendChild(dot);
+});
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      const idx = Array.from(slides).indexOf(e.target);
+      document.querySelectorAll('.nav-dot').forEach((d,i) => {
+        d.classList.toggle('active', i === idx);
+      });
+    }
+  });
+}, {threshold: 0.5});
+
+slides.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GUGU. — 마이페이지</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Bebas+Neue&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0A0A0A;--surface:#141414;--surface2:#1C1C1C;--border:#2A2A2A;--accent:#FF3B3B;--accent2:#FF8A00;--text:#F5F5F5;--muted:#888}
+body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif;font-size:14px}
+nav{background:rgba(10,10,10,0.97);border-bottom:1px solid var(--border);padding:0 32px;position:sticky;top:0;z-index:100}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:20px;height:56px}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:2px}
+.logo span{color:var(--accent)}
+.nav-right{display:flex;align-items:center;gap:10px;margin-left:auto}
+.btn-login{padding:6px 14px;border-radius:6px;border:1px solid var(--border);background:none;color:var(--text);font-size:13px;cursor:pointer;font-family:inherit}
+.btn-join{padding:6px 14px;border-radius:6px;border:none;background:var(--accent);color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:32px}
+.page-layout{display:grid;grid-template-columns:220px 1fr;gap:28px}
+.side-profile{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:16px;text-align:center}
+.side-av{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:#fff;margin:0 auto 12px}
+.side-name{font-size:15px;font-weight:700;margin-bottom:3px}
+.side-email{font-size:12px;color:var(--muted);margin-bottom:14px}
+.side-grade{display:inline-flex;align-items:center;gap:5px;background:rgba(255,138,0,0.12);border:1px solid rgba(255,138,0,0.3);border-radius:20px;padding:4px 12px;font-size:11px;color:var(--accent2);font-weight:600}
+.side-nav{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.side-nav-item{padding:13px 18px;font-size:13px;cursor:pointer;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;color:var(--muted);transition:.15s}
+.side-nav-item:last-child{border-bottom:none}
+.side-nav-item:hover{background:var(--surface2);color:var(--text)}
+.side-nav-item.active{color:var(--text);background:var(--surface2);border-left:2px solid var(--accent)}
+.side-nav-item .icon{width:16px;text-align:center;font-size:14px}
+.main-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.main-title{font-size:18px;font-weight:700}
+.summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.sum-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px}
+.sum-card .l{font-size:11px;color:var(--muted);margin-bottom:6px}
+.sum-card .n{font-size:20px;font-weight:700}
+.sum-card .n.accent{color:var(--accent)}
+.sum-card .n.accent2{color:var(--accent2)}
+.order-filter{display:flex;gap:8px;margin-bottom:16px}
+.filter-btn{padding:6px 14px;border-radius:20px;font-size:12px;cursor:pointer;border:1px solid var(--border);background:none;color:var(--muted);font-family:inherit;transition:.2s}
+.filter-btn:hover{color:var(--text);border-color:var(--muted)}
+.filter-btn.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.order-list{display:flex;flex-direction:column;gap:12px}
+.order-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.order-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--border);background:var(--surface2)}
+.order-num{font-size:12px;color:var(--muted)}
+.order-date{font-size:12px;color:var(--muted)}
+.order-status{font-size:12px;font-weight:600;padding:3px 10px;border-radius:4px}
+.status-delivery{background:rgba(255,138,0,0.15);color:var(--accent2)}
+.status-done{background:rgba(40,167,69,0.15);color:#4caf50}
+.status-wait{background:rgba(255,59,59,0.12);color:var(--accent)}
+.order-body{padding:16px;display:flex;align-items:center;gap:16px}
+.order-img{width:72px;height:72px;border-radius:8px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:30px;flex-shrink:0;border:1px solid var(--border)}
+.order-info{flex:1}
+.order-inf{font-size:11px;color:var(--muted);margin-bottom:3px}
+.order-name{font-size:14px;font-weight:600;margin-bottom:4px}
+.order-opt{font-size:12px;color:var(--muted);margin-bottom:6px}
+.order-price-row{display:flex;align-items:center;gap:8px}
+.order-price{font-size:15px;font-weight:700}
+.order-qty{font-size:12px;color:var(--muted)}
+.order-actions{display:flex;flex-direction:column;gap:6px;flex-shrink:0}
+.order-btn{padding:7px 14px;border-radius:7px;font-size:12px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.order-btn.primary{background:var(--accent);border:none;color:#fff;font-weight:600}
+.order-btn.secondary{background:none;border:1px solid var(--border);color:var(--text)}
+.order-btn.secondary:hover{border-color:var(--muted)}
+.tracking-bar{margin:0 16px 16px;padding:14px;background:var(--surface2);border-radius:8px}
+.tracking-steps{display:flex;align-items:flex-start}
+.t-step{flex:1;text-align:center;position:relative}
+.t-step-dot{width:20px;height:20px;border-radius:50%;background:var(--border);margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-size:10px;position:relative;z-index:1}
+.t-step.done .t-step-dot{background:var(--accent);color:#fff}
+.t-step.current .t-step-dot{background:var(--accent2);color:#fff;box-shadow:0 0 0 3px rgba(255,138,0,0.2)}
+.t-step-line{position:absolute;top:10px;left:50%;width:100%;height:1px;background:var(--border);z-index:0}
+.t-step.done .t-step-line{background:var(--accent)}
+.t-step:last-child .t-step-line{display:none}
+.t-step-label{font-size:10px;color:var(--muted)}
+.t-step.done .t-step-label,.t-step.current .t-step-label{color:var(--text)}
+.wish-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.wish-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;cursor:pointer;transition:.2s}
+.wish-card:hover{border-color:#444;transform:translateY(-2px)}
+.wish-img{height:120px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:36px;position:relative}
+.wish-del{position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,0.6);border:none;color:var(--muted);font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.wish-body{padding:10px}
+.wish-inf{font-size:10px;color:var(--muted);margin-bottom:3px}
+.wish-name{font-size:12px;font-weight:600;margin-bottom:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wish-price{font-size:13px;font-weight:700;color:var(--accent)}
+.wish-badge{font-size:10px;color:var(--accent2);margin-left:5px}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <div class="logo">GUGU<span>.</span></div>
+    <div class="nav-right">
+      <button class="btn-login">로그인</button>
+      <button class="btn-join">회원가입</button>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="page-layout">
+    <div>
+      <div class="side-profile">
+        <div class="side-av">나</div>
+        <div class="side-name">나혜진</div>
+        <div class="side-email">nahyejin@gmail.com</div>
+        <div class="side-grade">⭐ GUGU 멤버</div>
+      </div>
+      <div class="side-nav">
+        <div class="side-nav-item active" onclick="showSection('orders',this)"><span class="icon">📦</span>주문내역</div>
+        <div class="side-nav-item" onclick="showSection('wishlist',this)"><span class="icon">♡</span>찜한 공구</div>
+        <div class="side-nav-item" onclick="showSection('following',this)"><span class="icon">👤</span>팔로잉</div>
+        <div class="side-nav-item" onclick="showSection('reviews',this)"><span class="icon">✏️</span>내 리뷰</div>
+        <div class="side-nav-item" onclick="showSection('profile',this)"><span class="icon">⚙️</span>프로필 설정</div>
+      </div>
+    </div>
+
+    <div>
+      <div id="sec-orders">
+        <div class="main-header"><div class="main-title">주문내역</div></div>
+        <div class="summary-grid">
+          <div class="sum-card"><div class="l">전체 주문</div><div class="n">14</div></div>
+          <div class="sum-card"><div class="l">배송중</div><div class="n accent2">2</div></div>
+          <div class="sum-card"><div class="l">배송완료</div><div class="n">11</div></div>
+          <div class="sum-card"><div class="l">총 구매금액</div><div class="n accent" style="font-size:16px">487,200원</div></div>
+        </div>
+        <div class="order-filter">
+          <button class="filter-btn active">전체</button>
+          <button class="filter-btn">배송중</button>
+          <button class="filter-btn">배송완료</button>
+          <button class="filter-btn">취소/반품</button>
+        </div>
+        <div class="order-list">
+          <div class="order-card">
+            <div class="order-head">
+              <div>
+                <div class="order-num">주문번호 GG-2026031501</div>
+                <div class="order-date">2026.03.15 주문</div>
+              </div>
+              <span class="order-status status-delivery">배송중</span>
+            </div>
+            <div class="order-body">
+              <div class="order-img">🧴</div>
+              <div class="order-info">
+                <div class="order-inf">지민뷰티 공구</div>
+                <div class="order-name">닥터자르트 시카페어 크림 50ml</div>
+                <div class="order-opt">옵션: 50ml · 1개</div>
+                <div class="order-price-row"><span class="order-price">31,900원</span><span class="order-qty">× 1</span></div>
+              </div>
+              <div class="order-actions">
+                <button class="order-btn primary">배송 조회</button>
+                <button class="order-btn secondary">문의하기</button>
+              </div>
+            </div>
+            <div class="tracking-bar">
+              <div class="tracking-steps">
+                <div class="t-step done"><div class="t-step-line"></div><div class="t-step-dot">✓</div><div class="t-step-label">주문완료</div></div>
+                <div class="t-step done"><div class="t-step-line"></div><div class="t-step-dot">✓</div><div class="t-step-label">결제완료</div></div>
+                <div class="t-step done"><div class="t-step-line"></div><div class="t-step-dot">✓</div><div class="t-step-label">상품준비</div></div>
+                <div class="t-step current"><div class="t-step-line"></div><div class="t-step-dot">→</div><div class="t-step-label">배송중</div></div>
+                <div class="t-step"><div class="t-step-line"></div><div class="t-step-dot"></div><div class="t-step-label">배송완료</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="order-card">
+            <div class="order-head">
+              <div>
+                <div class="order-num">주문번호 GG-2026030801</div>
+                <div class="order-date">2026.03.08 주문</div>
+              </div>
+              <span class="order-status status-done">배송완료</span>
+            </div>
+            <div class="order-body">
+              <div class="order-img">💄</div>
+              <div class="order-info">
+                <div class="order-inf">지민뷰티 공구</div>
+                <div class="order-name">롬앤 쥬시래스팅틴트 #20 피그말리온</div>
+                <div class="order-opt">옵션: #20 피그말리온 · 2개</div>
+                <div class="order-price-row"><span class="order-price">22,400원</span><span class="order-qty">× 2</span></div>
+              </div>
+              <div class="order-actions">
+                <button class="order-btn primary">리뷰 작성</button>
+                <button class="order-btn secondary">재구매</button>
+              </div>
+            </div>
+          </div>
+          <div class="order-card">
+            <div class="order-head">
+              <div>
+                <div class="order-num">주문번호 GG-2026022201</div>
+                <div class="order-date">2026.02.22 주문</div>
+              </div>
+              <span class="order-status status-done">배송완료</span>
+            </div>
+            <div class="order-body">
+              <div class="order-img">🥗</div>
+              <div class="order-info">
+                <div class="order-inf">민준푸드 공구</div>
+                <div class="order-name">프리미엄 샐러드 밀키트 5종 세트</div>
+                <div class="order-opt">기본 구성 · 1세트</div>
+                <div class="order-price-row"><span class="order-price">29,800원</span><span class="order-qty">× 1</span></div>
+              </div>
+              <div class="order-actions">
+                <button class="order-btn secondary">리뷰 보기</button>
+                <button class="order-btn secondary">재구매</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="sec-wishlist" style="display:none">
+        <div class="main-header"><div class="main-title">찜한 공구</div><span style="font-size:13px;color:var(--muted)">6개</span></div>
+        <div class="wish-grid">
+          <div class="wish-card"><div class="wish-img">🧴<button class="wish-del">✕</button></div><div class="wish-body"><div class="wish-inf">지민뷰티</div><div class="wish-name">닥터자르트 시카페어 크림</div><div class="wish-price">31,900원<span class="wish-badge">진행중</span></div></div></div>
+          <div class="wish-card"><div class="wish-img">👟<button class="wish-del">✕</button></div><div class="wish-body"><div class="wish-inf">수진스타일</div><div class="wish-name">나이키 에어포스1 로우 화이트</div><div class="wish-price">79,000원<span class="wish-badge">진행중</span></div></div></div>
+          <div class="wish-card"><div class="wish-img">🏋️<button class="wish-del">✕</button></div><div class="wish-body"><div class="wish-inf">효리핏</div><div class="wish-name">마이프로틴 웨이프로틴 2.5kg</div><div class="wish-price">52,000원<span class="wish-badge" style="color:var(--accent)">마감임박</span></div></div></div>
+          <div class="wish-card"><div class="wish-img">🕯️<button class="wish-del">✕</button></div><div class="wish-body"><div class="wish-inf">나리하우스</div><div class="wish-name">핸드메이드 소이캔들 3종 세트</div><div class="wish-price">27,000원<span class="wish-badge">진행중</span></div></div></div>
+          <div class="wish-card"><div class="wish-img">🍵<button class="wish-del">✕</button></div><div class="wish-body"><div class="wish-inf">우주맛집</div><div class="wish-name">유기농 말차 파우더 2+1</div><div class="wish-price">15,900원<span class="wish-badge">진행중</span></div></div></div>
+          <div class="wish-card"><div class="wish-img">💊<button class="wish-del">✕</button></div><div class="wish-body"><div class="wish-inf">효리핏</div><div class="wish-name">닥터지 레드 블레미쉬 크림</div><div class="wish-price">18,500원<span class="wish-badge" style="color:var(--muted)">종료</span></div></div></div>
+        </div>
+      </div>
+
+      <div id="sec-following" style="display:none">
+        <div class="main-header"><div class="main-title">팔로잉</div></div>
+        <div style="color:var(--muted);font-size:14px;padding:40px 0;text-align:center">팔로잉 중인 인플루언서가 여기 표시됩니다.</div>
+      </div>
+      <div id="sec-reviews" style="display:none">
+        <div class="main-header"><div class="main-title">내 리뷰</div></div>
+        <div style="color:var(--muted);font-size:14px;padding:40px 0;text-align:center">작성한 리뷰가 여기 표시됩니다.</div>
+      </div>
+      <div id="sec-profile" style="display:none">
+        <div class="main-header"><div class="main-title">프로필 설정</div></div>
+        <div style="color:var(--muted);font-size:14px;padding:40px 0;text-align:center">프로필 설정 화면이 여기 표시됩니다.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showSection(id,el){
+  ['orders','wishlist','following','reviews','profile'].forEach(k=>document.getElementById('sec-'+k).style.display='none');
+  document.getElementById('sec-'+id).style.display='block';
+  document.querySelectorAll('.side-nav-item').forEach(i=>i.classList.remove('active'));
+  el.classList.add('active');
+}
+document.querySelectorAll('.filter-btn').forEach(b=>b.addEventListener('click',function(){document.querySelectorAll('.filter-btn').forEach(x=>x.classList.remove('active'));this.classList.add('active')}));
+</script>
+</body>
+</html>

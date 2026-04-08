@@ -5,7 +5,8 @@ from datetime import datetime, timezone
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, FileResponse
+from fastapi.staticfiles import StaticFiles
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
 from apscheduler.triggers.interval import IntervalTrigger
 from supabase import create_client, Client
@@ -50,9 +51,19 @@ app.add_middleware(
 app.include_router(instagram.router, prefix="/instagram", tags=["Instagram"])
 app.include_router(delivery.router, prefix="/delivery", tags=["Delivery"])
 
-@app.get("/")
-async def root():
-    return {"status": "running", "service": "GONGU API Server"}
+# 정적 파일 마운트 (HTML 페이지들)
+static_dir = Path(__file__).parent / "static"
+if static_dir.exists():
+    app.mount("/static", StaticFiles(directory=static_dir), name="static")
+
+@app.get("/", response_class=HTMLResponse)
+async def serve_index():
+    """홈페이지 서빙"""
+    index_path = Path(__file__).parent / "static" / "index.html"
+    if index_path.exists():
+        with open(index_path, "r", encoding="utf-8") as f:
+            return f.read()
+    return {"status": "running", "service": "GUGU - 인플루언서 마켓"}
 
 @app.get("/health")
 async def health():
@@ -61,6 +72,28 @@ async def health():
         "status": "ok",
         "next_collection": next_run.isoformat() if next_run else None,
     }
+
+@app.get("/{page}", response_class=HTMLResponse)
+async def serve_page(page: str):
+    """동적 페이지 서빙 (정적 HTML 파일)"""
+    static_dir = Path(__file__).parent / "static"
+    page_file = static_dir / f"{page}.html"
+
+    # .html 확장자가 없으면 추가
+    if not page_file.exists():
+        page_file = static_dir / f"{page}.html"
+
+    if page_file.exists():
+        with open(page_file, "r", encoding="utf-8") as f:
+            return f.read()
+
+    # 404 페이지
+    not_found = static_dir / "404.html"
+    if not_found.exists():
+        with open(not_found, "r", encoding="utf-8") as f:
+            return f.read()
+
+    return "<html><body><h1>404 - 페이지를 찾을 수 없습니다</h1></body></html>"
 
 @app.get("/privacy", response_class=HTMLResponse)
 async def privacy():

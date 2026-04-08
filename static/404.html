@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GUGU. — 페이지를 찾을 수 없어요</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Bebas+Neue&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0A0A0A;--surface:#141414;--surface2:#1C1C1C;--border:#2A2A2A;--accent:#FF3B3B;--accent2:#FF8A00;--text:#F5F5F5;--muted:#888}
+body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif;min-height:100vh;display:flex;flex-direction:column}
+nav{background:rgba(10,10,10,0.97);border-bottom:1px solid var(--border);padding:0 32px}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;height:56px}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:2px;text-decoration:none;color:var(--text)}
+.logo span{color:var(--accent)}
+.main{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 20px}
+.box{text-align:center;max-width:480px}
+.num{font-family:'Bebas Neue',sans-serif;font-size:120px;letter-spacing:4px;line-height:1;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+.title{font-size:22px;font-weight:700;margin-bottom:10px}
+.sub{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:32px}
+.btn-row{display:flex;gap:10px;justify-content:center;margin-bottom:40px}
+.btn-primary{padding:12px 28px;border-radius:10px;border:none;background:var(--accent);color:#fff;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+.btn-secondary{padding:12px 28px;border-radius:10px;border:1px solid var(--border);background:none;color:var(--text);font-size:14px;cursor:pointer;font-family:inherit}
+.btn-secondary:hover{background:var(--surface2)}
+.rec-title{font-size:13px;color:var(--muted);margin-bottom:14px}
+.quick-links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.quick-link{padding:7px 16px;border-radius:20px;border:1px solid var(--border);background:none;color:var(--muted);font-size:13px;cursor:pointer;font-family:inherit;transition:.2s}
+.quick-link:hover{border-color:var(--muted);color:var(--text)}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="index.html">GUGU<span>.</span></a>
+  </div>
+</nav>
+<div class="main">
+  <div class="box">
+    <div class="num">404</div>
+    <div class="title">페이지를 찾을 수 없어요</div>
+    <div class="sub">요청하신 페이지가 삭제됐거나 주소가 변경됐어요.<br>공구가 마감됐을 수도 있어요.</div>
+    <div class="btn-row">
+      <button class="btn-primary" onclick="location.href='index.html'">홈으로 돌아가기</button>
+      <button class="btn-secondary" onclick="history.back()">이전 페이지</button>
+    </div>
+    <div class="rec-title">이런 페이지는 어떠세요?</div>
+    <div class="quick-links">
+      <button class="quick-link" onclick="location.href='index.html'">🔥 진행중인 공구</button>
+      <button class="quick-link" onclick="location.href='category.html'">💄 뷰티 공구</button>
+      <button class="quick-link" onclick="location.href='search.html'">🔍 검색하기</button>
+      <button class="quick-link" onclick="location.href='help.html'">❓ 고객센터</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

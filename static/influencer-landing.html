@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GUGU. — 인플루언서와 함께해요</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=Bebas+Neue&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0A0A0A;--surface:#141414;--surface2:#1C1C1C;--border:#2A2A2A;--accent:#FF3B3B;--accent2:#FF8A00;--green:#22c55e;--text:#F5F5F5;--muted:#888}
+body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif;overflow-x:hidden}
+nav{background:rgba(10,10,10,0.95);border-bottom:1px solid var(--border);padding:0 32px;position:sticky;top:0;z-index:100;backdrop-filter:blur(10px)}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;height:56px}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:2px}
+.logo span{color:var(--accent)}
+.nav-right{display:flex;align-items:center;gap:12px;margin-left:auto}
+.btn-login{padding:7px 16px;border-radius:7px;border:1px solid var(--border);background:none;color:var(--text);font-size:13px;cursor:pointer;font-family:inherit}
+.btn-apply{padding:7px 20px;border-radius:7px;border:none;background:var(--accent);color:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+.hero{min-height:580px;display:flex;align-items:center;position:relative;overflow:hidden;padding:60px 32px}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 70% 50%,rgba(255,59,59,0.08) 0%,transparent 70%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;opacity:.3}
+.hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 420px;gap:48px;align-items:center;position:relative;z-index:1;width:100%}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,59,59,0.1);border:1px solid rgba(255,59,59,0.25);border-radius:20px;padding:5px 14px;font-size:12px;color:var(--accent);margin-bottom:20px;font-weight:600}
+.hero-tag .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-size:52px;font-weight:800;line-height:1.1;letter-spacing:-2px;margin-bottom:16px}
+.hero h1 .red{color:var(--accent)}
+.hero h1 .orange{color:var(--accent2)}
+.hero-sub{font-size:16px;color:var(--muted);line-height:1.7;margin-bottom:32px}
+.hero-cta{display:flex;gap:12px;align-items:center}
+.btn-hero-main{padding:14px 32px;border-radius:10px;border:none;background:var(--accent);color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+.btn-hero-sub{padding:14px 24px;border-radius:10px;border:1px solid var(--border);background:none;color:var(--text);font-size:15px;cursor:pointer;font-family:inherit}
+.hero-note{font-size:12px;color:var(--muted);margin-top:12px}
+.card-stack{position:relative;height:360px}
+.hcard{position:absolute;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;width:260px}
+.hcard-1{top:0;left:0;transform:rotate(-3deg)}
+.hcard-2{top:40px;left:60px;transform:rotate(1deg);z-index:2;border-color:rgba(255,59,59,0.4)}
+.hcard-3{top:80px;left:120px;transform:rotate(4deg)}
+.hc-inf{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.hc-av{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0}
+.hc-name{font-size:13px;font-weight:600}
+.hc-cat{font-size:10px;color:var(--muted)}
+.hc-product{font-size:12px;font-weight:500;margin-bottom:8px}
+.hc-price-row{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.hc-orig{font-size:11px;color:var(--muted);text-decoration:line-through}
+.hc-sale{font-size:16px;font-weight:700;color:var(--accent)}
+.hc-disc{font-size:10px;font-weight:700;background:var(--accent);color:#fff;padding:1px 5px;border-radius:3px}
+.hc-bar{height:3px;background:var(--border);border-radius:2px;margin-bottom:4px}
+.hc-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.hc-meta{font-size:10px;color:var(--muted);display:flex;justify-content:space-between}
+.hc-earn{display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:1px solid var(--border)}
+.hc-earn-label{font-size:10px;color:var(--muted)}
+.hc-earn-val{font-size:14px;font-weight:700;color:var(--green)}
+.stats-bar{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:24px 32px}
+.stats-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-around;align-items:center}
+.stat-item{text-align:center}
+.stat-item .n{font-size:32px;font-weight:700;font-family:'Bebas Neue',sans-serif;letter-spacing:1px}
+.stat-item .n.r{color:var(--accent)}
+.stat-item .n.o{color:var(--accent2)}
+.stat-item .n.g{color:var(--green)}
+.stat-item .l{font-size:12px;color:var(--muted);margin-top:2px}
+.stat-div{width:1px;height:40px;background:var(--border)}
+.section{padding:64px 32px}
+.section-inner{max-width:1100px;margin:0 auto}
+.section-tag{font-size:11px;font-weight:700;letter-spacing:2px;color:var(--accent);margin-bottom:10px;text-transform:uppercase}
+.section-title{font-size:36px;font-weight:800;letter-spacing:-1px;margin-bottom:12px;line-height:1.2}
+.section-sub{font-size:16px;color:var(--muted);line-height:1.7;max-width:500px;margin-bottom:48px}
+.how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.how-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;position:relative}
+.how-num{font-size:48px;font-weight:700;font-family:'Bebas Neue',sans-serif;color:var(--border);position:absolute;top:16px;right:20px;line-height:1}
+.how-icon{font-size:28px;margin-bottom:14px}
+.how-title{font-size:15px;font-weight:700;margin-bottom:6px}
+.how-desc{font-size:13px;color:var(--muted);line-height:1.6}
+.benefit-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.benefit-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;display:flex;gap:16px}
+.benefit-card.highlight{border-color:rgba(255,59,59,0.3);background:rgba(255,59,59,0.04)}
+.benefit-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.bi-red{background:rgba(255,59,59,0.1)}
+.bi-orange{background:rgba(255,138,0,0.1)}
+.bi-green{background:rgba(34,197,94,0.1)}
+.bi-blue{background:rgba(59,130,246,0.1)}
+.benefit-title{font-size:15px;font-weight:700;margin-bottom:6px}
+.benefit-desc{font-size:13px;color:var(--muted);line-height:1.6}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.test-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px}
+.test-stars{font-size:14px;color:var(--accent2);margin-bottom:10px}
+.test-text{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:14px}
+.test-inf{display:flex;align-items:center;gap:10px}
+.test-av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0}
+.test-name{font-size:13px;font-weight:600}
+.test-cat{font-size:11px;color:var(--muted)}
+.test-earn{font-size:13px;font-weight:700;color:var(--green);margin-left:auto}
+.cta-section{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:64px 32px;text-align:center}
+.cta-section h2{font-size:40px;font-weight:800;letter-spacing:-1px;margin-bottom:12px}
+.cta-section h2 .red{color:var(--accent)}
+.cta-section p{font-size:16px;color:var(--muted);margin-bottom:28px}
+.cta-btns{display:flex;gap:12px;justify-content:center}
+.btn-cta-main{padding:16px 40px;border-radius:12px;border:none;background:var(--accent);color:#fff;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit}
+.btn-cta-sub{padding:16px 32px;border-radius:12px;border:1px solid var(--border);background:none;color:var(--text);font-size:16px;cursor:pointer;font-family:inherit}
+.cta-note{font-size:12px;color:var(--muted);margin-top:12px}
+footer{border-top:1px solid var(--border);padding:24px 32px}
+.footer-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px}
+.footer-logo span{color:var(--accent)}
+.footer-links{display:flex;gap:20px}
+.footer-links a{font-size:12px;color:var(--muted);text-decoration:none}
+.footer-copy{font-size:11px;color:var(--muted)}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <div class="logo">GUGU<span>.</span></div>
+    <div class="nav-right">
+      <button class="btn-login">로그인</button>
+      <button class="btn-apply">인플루언서 신청하기</button>
+    </div>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag"><span class="dot"></span> 1,240명의 인플루언서가 함께해요</div>
+      <h1>제품만 골라요<br><span class="red">나머지는</span><br><span class="orange">GUGU가</span> 해요</h1>
+      <p class="hero-sub">셀러 협상, 페이지 제작, 주문 취합, 정산, CS까지<br>공구의 모든 귀찮은 걸 대신 처리해드려요.<br>당신은 팔로워에게 공유만 하면 됩니다.</p>
+      <div class="hero-cta">
+        <button class="btn-hero-main">무료로 시작하기</button>
+        <button class="btn-hero-sub">공구 사례 보기</button>
+      </div>
+      <div class="hero-note">✓ 입점 무료 · 수수료는 판매 성사 시에만</div>
+    </div>
+    <div class="card-stack">
+      <div class="hcard hcard-1">
+        <div class="hc-inf"><div class="hc-av" style="background:#6f42c1">수</div><div><div class="hc-name">수진스타일</div><div class="hc-cat">패션</div></div></div>
+        <div class="hc-product">나이키 에어포스1 로우</div>
+        <div class="hc-price-row"><span class="hc-orig">119,000원</span><span class="hc-sale">79,000원</span><span class="hc-disc">-34%</span></div>
+        <div class="hc-bar"><div class="hc-fill" style="width:55%"></div></div>
+        <div class="hc-earn"><span class="hc-earn-label">수익</span><span class="hc-earn-val">+2,847,000원</span></div>
+      </div>
+      <div class="hcard hcard-2">
+        <div class="hc-inf"><div class="hc-av" style="background:var(--accent)">지</div><div><div class="hc-name">지민뷰티</div><div class="hc-cat">뷰티</div></div></div>
+        <div class="hc-product">닥터자르트 시카페어 크림</div>
+        <div class="hc-price-row"><span class="hc-orig">52,000원</span><span class="hc-sale">31,900원</span><span class="hc-disc">-38%</span></div>
+        <div class="hc-bar"><div class="hc-fill" style="width:74%"></div></div>
+        <div class="hc-earn"><span class="hc-earn-label">수익</span><span class="hc-earn-val">+4,821,000원</span></div>
+      </div>
+      <div class="hcard hcard-3">
+        <div class="hc-inf"><div class="hc-av" style="background:#28a745">민</div><div><div class="hc-name">민준푸드</div><div class="hc-cat">푸드</div></div></div>
+        <div class="hc-product">프리미엄 샐러드 밀키트 5종</div>
+        <div class="hc-price-row"><span class="hc-orig">48,000원</span><span class="hc-sale">29,800원</span><span class="hc-disc">-38%</span></div>
+        <div class="hc-bar"><div class="hc-fill" style="width:67%"></div></div>
+        <div class="hc-earn"><span class="hc-earn-label">수익</span><span class="hc-earn-val">+1,932,000원</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item"><div class="n r">1,240+</div><div class="l">활동 인플루언서</div></div>
+    <div class="stat-div"></div>
+    <div class="stat-item"><div class="n o">48,000+</div><div class="l">진행된 공구</div></div>
+    <div class="stat-div"></div>
+    <div class="stat-item"><div class="n g">94%</div><div class="l">평균 목표 달성률</div></div>
+    <div class="stat-div"></div>
+    <div class="stat-item"><div class="n">최대 72%</div><div class="l">할인율</div></div>
+    <div class="stat-div"></div>
+    <div class="stat-item"><div class="n g">4.8★</div><div class="l">평균 리뷰 점수</div></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-inner">
+    <div class="section-tag">HOW IT WORKS</div>
+    <div class="section-title">공구 오픈, 이렇게 쉬워요</div>
+    <div class="section-sub">카카오톡 오픈채팅, 네이버 폼의 시대는 끝났어요. 체계적인 플랫폼에서 브랜드를 지키세요.</div>
+    <div class="how-grid">
+      <div class="how-card"><div class="how-num">01</div><div class="how-icon">🤝</div><div class="how-title">셀러 협상</div><div class="how-desc">팔로워에게 줄 수 있는 특가를 직접 협상해서 가져오세요. 당신만이 만들 수 있는 가격이에요.</div></div>
+      <div class="how-card"><div class="how-num">02</div><div class="how-icon">📝</div><div class="how-title">제품 등록</div><div class="how-desc">제품명, 가격, 기간만 입력하면 끝. 상세페이지는 GUGU가 자동으로 만들어드려요.</div></div>
+      <div class="how-card"><div class="how-num">03</div><div class="how-icon">📣</div><div class="how-title">팔로워에게 공유</div><div class="how-desc">링크 하나만 공유하면 돼요. GUGU 플랫폼 자체 트래픽도 함께 붙어요.</div></div>
+      <div class="how-card"><div class="how-num">04</div><div class="how-icon">💰</div><div class="how-title">자동 정산</div><div class="how-desc">주문, 배송, CS는 GUGU가 처리. 공구 마감 후 자동으로 수익이 정산돼요.</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="section-inner">
+    <div class="section-tag">WHY GUGU</div>
+    <div class="section-title">기존 방식과 완전히 달라요</div>
+    <div class="section-sub">카카오 오픈채팅, 네이버 폼, 리틀리. 이제 내 브랜드에 맞는 공간에서 하세요.</div>
+    <div class="benefit-grid">
+      <div class="benefit-card highlight"><div class="benefit-icon bi-red">⚡</div><div><div class="benefit-title">정산 자동화</div><div class="benefit-desc">엑셀로 주문 취합하고 계좌번호 모아서 송금하던 시대 끝. 공구 마감되면 자동으로 정산돼요.</div></div></div>
+      <div class="benefit-card"><div class="benefit-icon bi-orange">📊</div><div><div class="benefit-title">실시간 성과 확인</div><div class="benefit-desc">지금 몇 명이 참여했는지, 수익이 얼마인지 실시간으로 대시보드에서 확인할 수 있어요.</div></div></div>
+      <div class="benefit-card"><div class="benefit-icon bi-green">🎯</div><div><div class="benefit-title">플랫폼 자체 트래픽</div><div class="benefit-desc">내 팔로워만이 아니에요. GUGU를 찾는 소비자들에게도 공구가 노출돼요.</div></div></div>
+      <div class="benefit-card"><div class="benefit-icon bi-blue">✨</div><div><div class="benefit-title">브랜드 이미지 보호</div><div class="benefit-desc">오픈채팅, 네이버 폼은 이제 아마추어처럼 보여요. GUGU는 당신의 공구를 프로답게 보이게 해요.</div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-inner">
+    <div class="section-tag">STORIES</div>
+    <div class="section-title">함께하는 인플루언서들</div>
+    <div class="section-sub">실제 GUGU에서 공구를 진행한 인플루언서들의 이야기예요.</div>
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <div class="test-text">"예전엔 공구 하나 열려면 이틀이 걸렸어요. 주문 취합, 정산, CS... 지쳐서 그냥 안 하고 싶었는데, GUGU는 진짜 링크만 공유하면 끝이에요."</div>
+        <div class="test-inf"><div class="test-av" style="background:var(--accent)">지</div><div><div class="test-name">지민뷰티</div><div class="test-cat">뷰티 · 팔로워 89.2만</div></div><div class="test-earn">월 482만원</div></div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <div class="test-text">"플랫폼에 상품들이 쌓이면서 내 팔로워 아닌 사람들도 사기 시작했어요. 공구 끝나고도 사람들이 들어오는 게 신기했어요."</div>
+        <div class="test-inf"><div class="test-av" style="background:#6f42c1">수</div><div><div class="test-name">수진스타일</div><div class="test-cat">패션 · 팔로워 54만</div></div><div class="test-earn">월 284만원</div></div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <div class="test-text">"정산이 정확하게 딱 들어오는 게 제일 좋아요. 예전엔 계좌 하나씩 확인하면서 보냈는데 이젠 대시보드만 보면 다 돼요."</div>
+        <div class="test-inf"><div class="test-av" style="background:#fd7e14">효</div><div><div class="test-name">효리핏</div><div class="test-cat">피트니스 · 팔로워 31만</div></div><div class="test-earn">월 193만원</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="cta-section">
+  <h2>지금 바로 시작해요<br><span class="red">입점 무료</span>예요</h2>
+  <p>수수료는 공구가 성사될 때만 발생해요. 잃을 게 없어요.</p>
+  <div class="cta-btns">
+    <button class="btn-cta-main" onclick="location.href='influencer-dashboard.html'">인플루언서 신청하기</button>
+    <button class="btn-cta-sub">더 알아보기</button>
+  </div>
+  <div class="cta-note">✓ 입점 심사 없음 · ✓ 월 구독료 없음 · ✓ 성사 수수료만</div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">GUGU<span>.</span></div>
+    <div class="footer-links">
+      <a href="#">이용약관</a>
+      <a href="#">개인정보처리방침</a>
+      <a href="#">인플루언서 신청</a>
+      <a href="#">고객센터</a>
+    </div>
+    <div class="footer-copy">© 2026 GUGU. All rights reserved.</div>
+  </div>
+</footer>
+</body>
+</html>

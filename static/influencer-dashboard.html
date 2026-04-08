@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GUGU. — 인플루언서 대시보드</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Bebas+Neue&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0A0A0A;--surface:#141414;--surface2:#1C1C1C;--border:#2A2A2A;--accent:#FF3B3B;--accent2:#FF8A00;--green:#22c55e;--text:#F5F5F5;--muted:#888}
+body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif;font-size:14px}
+nav{background:rgba(10,10,10,0.97);border-bottom:1px solid var(--border);padding:0 24px;position:sticky;top:0;z-index:100}
+.nav-inner{max-width:1400px;margin:0 auto;display:flex;align-items:center;gap:16px;height:56px}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:2px}
+.logo span{color:var(--accent)}
+.nav-badge{background:rgba(255,59,59,0.12);border:1px solid rgba(255,59,59,0.25);color:var(--accent);font-size:10px;padding:2px 8px;border-radius:4px;font-weight:600}
+.nav-right{display:flex;align-items:center;gap:12px;margin-left:auto}
+.nav-av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;cursor:pointer}
+.nav-name{font-size:13px;font-weight:500}
+.btn-new-gugu{padding:7px 16px;border-radius:7px;border:none;background:var(--accent);color:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+.layout{display:grid;grid-template-columns:200px 1fr;min-height:calc(100vh - 56px)}
+.sidebar{border-right:1px solid var(--border);padding:20px 0}
+.sb-section{margin-bottom:8px}
+.sb-label{font-size:10px;color:var(--muted);font-weight:600;letter-spacing:1px;padding:0 18px;margin-bottom:4px}
+.sb-item{display:flex;align-items:center;gap:10px;padding:10px 18px;font-size:13px;color:var(--muted);cursor:pointer;transition:.15s;border-left:2px solid transparent}
+.sb-item:hover{color:var(--text);background:var(--surface)}
+.sb-item.active{color:var(--text);background:var(--surface);border-left-color:var(--accent)}
+.sb-item .ic{width:16px;text-align:center;font-size:14px}
+.sb-item .cnt{margin-left:auto;background:var(--accent);color:#fff;font-size:10px;font-weight:700;padding:1px 6px;border-radius:10px}
+.main{padding:28px 32px;overflow-y:auto}
+.page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.page-title{font-size:20px;font-weight:700}
+.period-select{display:flex;gap:6px}
+.period-btn{padding:5px 12px;border-radius:6px;font-size:12px;cursor:pointer;border:1px solid var(--border);background:none;color:var(--muted);font-family:inherit}
+.period-btn.active{background:var(--surface2);color:var(--text);border-color:var(--muted)}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px}
+.kpi-label{font-size:11px;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;justify-content:space-between}
+.kpi-val{font-size:24px;font-weight:700;margin-bottom:4px;font-family:'Bebas Neue',sans-serif;letter-spacing:1px}
+.kpi-val.green{color:var(--green)}
+.kpi-val.orange{color:var(--accent2)}
+.kpi-val.red{color:var(--accent)}
+.kpi-change{font-size:11px;display:flex;align-items:center;gap:4px}
+.kpi-change.up{color:var(--green)}
+.chart-grid{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:24px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.card-title{font-size:14px;font-weight:600}
+.card-sub{font-size:12px;color:var(--muted)}
+.bar-chart{display:flex;align-items:flex-end;gap:8px;height:140px}
+.bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%}
+.bar-track{flex:1;display:flex;align-items:flex-end;width:100%}
+.bar{width:100%;border-radius:4px 4px 0 0;transition:.3s;cursor:pointer}
+.bar:hover{filter:brightness(1.2)}
+.bar-label{font-size:10px;color:var(--muted);text-align:center}
+.donut-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;height:140px;position:relative}
+.donut-center{position:absolute;text-align:center}
+.donut-center .n{font-size:22px;font-weight:700;font-family:'Bebas Neue',sans-serif}
+.donut-center .l{font-size:10px;color:var(--muted)}
+.donut-legend{display:flex;flex-direction:column;gap:6px;margin-top:12px;width:100%}
+.dl-item{display:flex;align-items:center;gap:8px;font-size:11px}
+.dl-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.dl-name{color:var(--muted);flex:1}
+.dl-val{font-weight:600}
+.gugu-table{width:100%;border-collapse:collapse}
+.gugu-table th{font-size:11px;color:var(--muted);font-weight:500;text-align:left;padding:0 0 10px;border-bottom:1px solid var(--border)}
+.gugu-table td{padding:12px 0;border-bottom:1px solid var(--border);vertical-align:middle}
+.gugu-table tr:last-child td{border-bottom:none}
+.gt-product{display:flex;align-items:center;gap:10px}
+.gt-emoji{width:36px;height:36px;border-radius:8px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.gt-name{font-size:13px;font-weight:600}
+.gt-cat{font-size:11px;color:var(--muted)}
+.gt-prog{width:100px}
+.prog-bar{height:4px;background:var(--border);border-radius:2px;margin-top:4px}
+.prog-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.gt-status{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:3px 8px;border-radius:4px}
+.st-live{background:rgba(255,59,59,0.12);color:var(--accent)}
+.st-end{background:rgba(136,136,136,0.12);color:var(--muted)}
+.st-ready{background:rgba(255,138,0,0.12);color:var(--accent2)}
+.gt-dot{width:5px;height:5px;border-radius:50%;background:currentColor;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.gt-action{display:flex;gap:6px}
+.gt-btn{padding:5px 10px;border-radius:6px;font-size:11px;cursor:pointer;font-family:inherit;border:1px solid var(--border);background:none;color:var(--text)}
+.gt-btn:hover{background:var(--surface2)}
+.bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px}
+.settle-list{display:flex;flex-direction:column;gap:0}
+.settle-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.settle-item:last-child{border-bottom:none}
+.settle-date{font-size:12px;color:var(--muted);width:70px;flex-shrink:0}
+.settle-info{flex:1}
+.settle-name{font-size:13px;font-weight:500}
+.settle-detail{font-size:11px;color:var(--muted)}
+.settle-amount{font-size:14px;font-weight:700}
+.settle-amount.plus{color:var(--green)}
+.settle-status{font-size:10px;padding:2px 7px;border-radius:4px;flex-shrink:0}
+.ss-done{background:rgba(34,197,94,0.12);color:var(--green)}
+.ss-pending{background:rgba(255,138,0,0.12);color:var(--accent2)}
+.notif-list{display:flex;flex-direction:column;gap:0}
+.notif-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);cursor:pointer}
+.notif-item:last-child{border-bottom:none}
+.notif-ic{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.ni-red{background:rgba(255,59,59,0.12)}
+.ni-orange{background:rgba(255,138,0,0.12)}
+.ni-green{background:rgba(34,197,94,0.12)}
+.notif-body .t{font-size:13px;font-weight:500;margin-bottom:2px}
+.notif-body .s{font-size:11px;color:var(--muted)}
+.notif-time{font-size:11px;color:var(--muted);margin-left:auto;flex-shrink:0}
+.unread-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:4px}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <div class="logo">GUGU<span>.</span></div>
+    <span class="nav-badge">인플루언서</span>
+    <div class="nav-right">
+      <button class="btn-new-gugu" onclick="location.href='open-gugu.html'">+ 공구 열기</button>
+      <div class="nav-av">지</div>
+      <div class="nav-name">지민뷰티</div>
+    </div>
+  </div>
+</nav>
+
+<div class="layout">
+  <div class="sidebar">
+    <div class="sb-section">
+      <div class="sb-label">메인</div>
+      <div class="sb-item active"><span class="ic">📊</span>대시보드</div>
+      <div class="sb-item"><span class="ic">🛍️</span>내 공구<span class="cnt">3</span></div>
+      <div class="sb-item"><span class="ic">💰</span>정산내역</div>
+      <div class="sb-item"><span class="ic">📈</span>성과 분석</div>
+    </div>
+    <div class="sb-section">
+      <div class="sb-label">관리</div>
+      <div class="sb-item"><span class="ic">💬</span>문의/CS<span class="cnt">7</span></div>
+      <div class="sb-item"><span class="ic">⭐</span>리뷰 관리</div>
+      <div class="sb-item"><span class="ic">👤</span>프로필</div>
+    </div>
+    <div class="sb-section">
+      <div class="sb-label">지원</div>
+      <div class="sb-item"><span class="ic">📖</span>공구 가이드</div>
+      <div class="sb-item"><span class="ic">⚙️</span>설정</div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="page-header">
+      <div>
+        <div class="page-title">안녕하세요, 지민뷰티님 👋</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:3px">현재 3개 공구가 진행 중이에요</div>
+      </div>
+      <div class="period-select">
+        <button class="period-btn">오늘</button>
+        <button class="period-btn active">이번달</button>
+        <button class="period-btn">3개월</button>
+        <button class="period-btn">전체</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">이번달 수익 💰</div>
+        <div class="kpi-val green">4,821,000</div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:4px">원</div>
+        <div class="kpi-change up">↑ 23.4% 지난달 대비</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">총 참여자 👥</div>
+        <div class="kpi-val orange">12,847</div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:4px">명</div>
+        <div class="kpi-change up">↑ 8.1% 지난달 대비</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">진행중 공구 🔥</div>
+        <div class="kpi-val red">3</div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:4px">개</div>
+        <div class="kpi-change" style="color:var(--muted)">총 18개 완료</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">평균 달성률 🎯</div>
+        <div class="kpi-val">94</div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:4px">%</div>
+        <div class="kpi-change up">↑ 2.3% 지난달 대비</div>
+      </div>
+    </div>
+
+    <div class="chart-grid">
+      <div class="card">
+        <div class="card-header"><div class="card-title">월별 수익</div><div class="card-sub">최근 6개월</div></div>
+        <div class="bar-chart" id="barChart"></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title">카테고리 비중</div></div>
+        <div class="donut-wrap">
+          <svg width="120" height="120" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="44" fill="none" stroke="#2A2A2A" stroke-width="16"/>
+            <circle cx="60" cy="60" r="44" fill="none" stroke="#FF3B3B" stroke-width="16" stroke-dasharray="166 110" stroke-dashoffset="0" transform="rotate(-90 60 60)"/>
+            <circle cx="60" cy="60" r="44" fill="none" stroke="#FF8A00" stroke-width="16" stroke-dasharray="77 199" stroke-dashoffset="-166" transform="rotate(-90 60 60)"/>
+            <circle cx="60" cy="60" r="44" fill="none" stroke="#22c55e" stroke-width="16" stroke-dasharray="33 243" stroke-dashoffset="-243" transform="rotate(-90 60 60)"/>
+          </svg>
+          <div class="donut-center"><div class="n">21</div><div class="l">공구</div></div>
+        </div>
+        <div class="donut-legend">
+          <div class="dl-item"><div class="dl-dot" style="background:var(--accent)"></div><span class="dl-name">스킨케어</span><span class="dl-val">60%</span></div>
+          <div class="dl-item"><div class="dl-dot" style="background:var(--accent2)"></div><span class="dl-name">메이크업</span><span class="dl-val">28%</span></div>
+          <div class="dl-item"><div class="dl-dot" style="background:var(--green)"></div><span class="dl-name">기타</span><span class="dl-val">12%</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:24px">
+      <div class="card-header">
+        <div class="card-title">진행중인 공구</div>
+        <button style="padding:5px 12px;border-radius:6px;border:1px solid var(--border);background:none;color:var(--muted);font-size:12px;cursor:pointer;font-family:inherit">전체보기</button>
+      </div>
+      <table class="gugu-table">
+        <thead>
+          <tr><th>상품</th><th>참여자</th><th>진행률</th><th>수익</th><th>마감</th><th>상태</th><th></th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="gt-product"><div class="gt-emoji">🧴</div><div><div class="gt-name">닥터자르트 시카페어 크림</div><div class="gt-cat">스킨케어 · 31,900원</div></div></div></td>
+            <td><strong>4,812</strong><br><span style="font-size:11px;color:var(--muted)">목표 6,500</span></td>
+            <td><div class="gt-prog"><span style="font-size:12px;font-weight:600">74%</span><div class="prog-bar"><div class="prog-fill" style="width:74%"></div></div></div></td>
+            <td><strong style="color:var(--green)">1,832,400원</strong></td>
+            <td><span style="font-size:12px">2일 14시간</span></td>
+            <td><span class="gt-status st-live"><span class="gt-dot"></span> 진행중</span></td>
+            <td><div class="gt-action"><button class="gt-btn">수정</button><button class="gt-btn">상세</button></div></td>
+          </tr>
+          <tr>
+            <td><div class="gt-product"><div class="gt-emoji">💄</div><div><div class="gt-name">롬앤 쥬시래스팅틴트</div><div class="gt-cat">메이크업 · 11,200원</div></div></div></td>
+            <td><strong>3,291</strong><br><span style="font-size:11px;color:var(--muted)">목표 3,500</span></td>
+            <td><div class="gt-prog"><span style="font-size:12px;font-weight:600">94%</span><div class="prog-bar"><div class="prog-fill" style="width:94%"></div></div></div></td>
+            <td><strong style="color:var(--green)">1,021,000원</strong></td>
+            <td><span style="font-size:12px;color:var(--accent)">1일 3시간</span></td>
+            <td><span class="gt-status st-live"><span class="gt-dot"></span> 진행중</span></td>
+            <td><div class="gt-action"><button class="gt-btn">수정</button><button class="gt-btn">상세</button></div></td>
+          </tr>
+          <tr>
+            <td><div class="gt-product"><div class="gt-emoji">🌿</div><div><div class="gt-name">이니스프리 그린티 세럼</div><div class="gt-cat">스킨케어 · 22,800원</div></div></div></td>
+            <td><strong>890</strong><br><span style="font-size:11px;color:var(--muted)">목표 2,000</span></td>
+            <td><div class="gt-prog"><span style="font-size:12px;font-weight:600">45%</span><div class="prog-bar"><div class="prog-fill" style="width:45%"></div></div></div></td>
+            <td><strong style="color:var(--green)">382,600원</strong></td>
+            <td><span style="font-size:12px">5일 8시간</span></td>
+            <td><span class="gt-status st-ready">준비중</span></td>
+            <td><div class="gt-action"><button class="gt-btn">수정</button><button class="gt-btn">상세</button></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bottom-grid">
+      <div class="card">
+        <div class="card-header"><div class="card-title">정산 내역</div><div class="card-sub" style="color:var(--green);font-weight:600">다음 정산 D-8</div></div>
+        <div class="settle-list">
+          <div class="settle-item">
+            <div class="settle-date">03.15</div>
+            <div class="settle-info"><div class="settle-name">닥터자르트 공구 정산</div><div class="settle-detail">참여 4,812명 · GUGU 수수료 제외</div></div>
+            <div><div class="settle-amount plus">+1,832,400원</div></div>
+            <span class="settle-status ss-pending">정산예정</span>
+          </div>
+          <div class="settle-item">
+            <div class="settle-date">03.01</div>
+            <div class="settle-info"><div class="settle-name">롬앤 틴트 공구 정산</div><div class="settle-detail">참여 3,291명 · 완료</div></div>
+            <div><div class="settle-amount plus">+1,021,000원</div></div>
+            <span class="settle-status ss-done">정산완료</span>
+          </div>
+          <div class="settle-item">
+            <div class="settle-date">02.15</div>
+            <div class="settle-info"><div class="settle-name">설화수 에센스 공구 정산</div><div class="settle-detail">참여 2,847명 · 완료</div></div>
+            <div><div class="settle-amount plus">+1,967,600원</div></div>
+            <span class="settle-status ss-done">정산완료</span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title">알림</div><div style="font-size:11px;color:var(--accent);font-weight:600;cursor:pointer">모두읽기</div></div>
+        <div class="notif-list">
+          <div class="notif-item">
+            <div class="notif-ic ni-red">🔥</div>
+            <div class="notif-body"><div class="t">롬앤 틴트 공구 마감 임박!</div><div class="s">1일 3시간 남았어요. 목표 94% 달성 중</div></div>
+            <div class="notif-time">5분전</div>
+            <div class="unread-dot"></div>
+          </div>
+          <div class="notif-item">
+            <div class="notif-ic ni-green">💰</div>
+            <div class="notif-body"><div class="t">정산 예정 알림</div><div class="s">3월 정산 D-8. 예상 금액 1,832,400원</div></div>
+            <div class="notif-time">2시간전</div>
+            <div class="unread-dot"></div>
+          </div>
+          <div class="notif-item">
+            <div class="notif-ic ni-orange">💬</div>
+            <div class="notif-body"><div class="t">새 문의 7건</div><div class="s">배송 관련 문의가 쌓여있어요</div></div>
+            <div class="notif-time">어제</div>
+          </div>
+          <div class="notif-item">
+            <div class="notif-ic ni-green">⭐</div>
+            <div class="notif-body"><div class="t">새 리뷰 23개</div><div class="s">시카페어 크림 평균 4.9점 유지 중</div></div>
+            <div class="notif-time">어제</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const months=['10월','11월','12월','1월','2월','3월'];
+const vals=[2100000,3200000,2800000,3900000,3900000,4821000];
+const max=Math.max(...vals);
+const bc=document.getElementById('barChart');
+months.forEach((m,i)=>{
+  const pct=Math.round(vals[i]/max*100);
+  const isLast=i===months.length-1;
+  bc.innerHTML+=`<div class="bar-wrap"><div class="bar-track"><div class="bar" style="height:${pct}%;background:${isLast?'linear-gradient(180deg,var(--accent),var(--accent2))':'var(--surface2)'};border:1px solid ${isLast?'transparent':'var(--border)'}"></div></div><div class="bar-label">${m}</div></div>`;
+});
+document.querySelectorAll('.sb-item').forEach(t=>t.addEventListener('click',function(){document.querySelectorAll('.sb-item').forEach(x=>x.classList.remove('active'));this.classList.add('active')}));
+document.querySelectorAll('.period-btn').forEach(t=>t.addEventListener('click',function(){document.querySelectorAll('.period-btn').forEach(x=>x.classList.remove('active'));this.classList.add('active')}));
+</script>
+</body>
+</html>

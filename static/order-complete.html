@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GUGU. — 결제완료</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Bebas+Neue&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0A0A0A;--surface:#141414;--surface2:#1C1C1C;--border:#2A2A2A;--accent:#FF3B3B;--accent2:#FF8A00;--green:#22c55e;--text:#F5F5F5;--muted:#888}
+body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif;min-height:100vh;display:flex;flex-direction:column}
+nav{background:rgba(10,10,10,0.97);border-bottom:1px solid var(--border);padding:0 32px}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;height:56px}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:2px;text-decoration:none;color:var(--text)}
+.logo span{color:var(--accent)}
+.steps{display:flex;align-items:center;gap:0;margin-left:40px}
+.step{display:flex;align-items:center;gap:6px;font-size:12px}
+.step-c{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0}
+.step.done .step-c{background:var(--green);color:#fff}
+.step.active .step-c{background:var(--accent);color:#fff}
+.step.done .step-l{color:var(--green)}
+.step.active .step-l{color:var(--text);font-weight:600}
+.step-line{width:32px;height:1px;background:var(--green);margin:0 4px}
+.main{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 20px}
+.box{width:100%;max-width:560px}
+.success-icon{width:72px;height:72px;border-radius:50%;background:rgba(34,197,94,0.12);border:2px solid var(--green);display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 20px;animation:pop .4s ease}
+@keyframes pop{0%{transform:scale(.5);opacity:0}100%{transform:scale(1);opacity:1}}
+.success-title{font-size:24px;font-weight:700;text-align:center;margin-bottom:6px}
+.success-sub{font-size:14px;color:var(--muted);text-align:center;margin-bottom:28px}
+.order-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:16px}
+.order-card-title{font-size:13px;color:var(--muted);margin-bottom:14px;font-weight:500}
+.order-product{display:flex;gap:14px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.order-img{width:60px;height:60px;border-radius:8px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.order-name{font-size:14px;font-weight:600;margin-bottom:4px}
+.order-opt{font-size:12px;color:var(--muted);margin-bottom:4px}
+.order-price{font-size:14px;font-weight:700;color:var(--accent)}
+.info-list{display:flex;flex-direction:column;gap:10px}
+.info-item{display:flex;justify-content:space-between;font-size:13px}
+.info-item .k{color:var(--muted)}
+.info-item .v{font-weight:500}
+.info-item .v.green{color:var(--green);font-weight:700}
+.track-bar{background:var(--surface2);border-radius:10px;padding:16px;margin-top:16px}
+.track-steps{display:flex;align-items:flex-start}
+.t-step{flex:1;text-align:center;position:relative}
+.t-step-dot{width:18px;height:18px;border-radius:50%;background:var(--border);margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-size:9px;position:relative;z-index:1}
+.t-step.done .t-step-dot{background:var(--green);color:#fff}
+.t-step.current .t-step-dot{background:var(--accent2);color:#fff;box-shadow:0 0 0 3px rgba(255,138,0,0.2)}
+.t-step-line{position:absolute;top:9px;left:50%;width:100%;height:1px;background:var(--border);z-index:0}
+.t-step.done .t-step-line{background:var(--green)}
+.t-step:last-child .t-step-line{display:none}
+.t-step-label{font-size:10px;color:var(--muted)}
+.t-step.done .t-step-label,.t-step.current .t-step-label{color:var(--text)}
+.btn-row{display:flex;gap:10px;margin-top:4px}
+.btn-primary{flex:1;padding:13px;border-radius:10px;border:none;background:var(--accent);color:#fff;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+.btn-secondary{flex:1;padding:13px;border-radius:10px;border:1px solid var(--border);background:none;color:var(--text);font-size:14px;cursor:pointer;font-family:inherit}
+.btn-secondary:hover{background:var(--surface2)}
+.rec-title{font-size:14px;font-weight:600;margin-bottom:14px}
+.rec-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rec-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;cursor:pointer;transition:.2s}
+.rec-card:hover{border-color:#444}
+.rec-img{height:90px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:30px}
+.rec-body{padding:10px}
+.rec-name{font-size:12px;font-weight:600;margin-bottom:4px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.rec-price{font-size:13px;font-weight:700;color:var(--accent)}
+.rec-disc{font-size:10px;color:var(--muted)}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="index.html">GUGU<span>.</span></a>
+    <div class="steps">
+      <div class="step done"><div class="step-c">✓</div><span class="step-l">장바구니</span></div>
+      <div class="step-line"></div>
+      <div class="step done"><div class="step-c">✓</div><span class="step-l">주문/결제</span></div>
+      <div class="step-line"></div>
+      <div class="step active"><div class="step-c">✓</div><span class="step-l">완료</span></div>
+    </div>
+  </div>
+</nav>
+<div class="main">
+  <div class="box">
+    <div class="success-icon">✓</div>
+    <div class="success-title">결제가 완료됐어요!</div>
+    <div class="success-sub">공구 마감 후 배송이 시작돼요. 마이페이지에서 배송 현황을 확인하세요.</div>
+    <div class="order-card">
+      <div class="order-card-title">주문 상품</div>
+      <div class="order-product">
+        <div class="order-img">🧴</div>
+        <div>
+          <div class="order-name">닥터자르트 시카페어 크림 50ml</div>
+          <div class="order-opt">지민뷰티 공구 · 50ml · 1개</div>
+          <div class="order-price">31,900원</div>
+        </div>
+      </div>
+      <div class="info-list">
+        <div class="info-item"><span class="k">주문번호</span><span class="v">GG-2026040301</span></div>
+        <div class="info-item"><span class="k">결제 수단</span><span class="v">신용카드</span></div>
+        <div class="info-item"><span class="k">결제 금액</span><span class="v green">31,900원</span></div>
+        <div class="info-item"><span class="k">배송지</span><span class="v">서울특별시 강남구 테헤란로 152</span></div>
+        <div class="info-item"><span class="k">예상 배송</span><span class="v">공구 마감 후 3~5일 이내</span></div>
+      </div>
+      <div class="track-bar">
+        <div class="track-steps">
+          <div class="t-step done"><div class="t-step-line"></div><div class="t-step-dot">✓</div><div class="t-step-label">주문완료</div></div>
+          <div class="t-step current"><div class="t-step-line"></div><div class="t-step-dot">·</div><div class="t-step-label">공구진행</div></div>
+          <div class="t-step"><div class="t-step-line"></div><div class="t-step-dot"></div><div class="t-step-label">배송준비</div></div>
+          <div class="t-step"><div class="t-step-line"></div><div class="t-step-dot"></div><div class="t-step-label">배송중</div></div>
+          <div class="t-step"><div class="t-step-line"></div><div class="t-step-dot"></div><div class="t-step-label">배송완료</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="btn-row" style="margin-bottom:28px">
+      <button class="btn-secondary" onclick="location.href='mypage.html'">주문내역 보기</button>
+      <button class="btn-primary" onclick="location.href='index.html'">계속 쇼핑하기</button>
+    </div>
+    <div class="rec-title">이런 공구도 있어요</div>
+    <div class="rec-grid">
+      <div class="rec-card" onclick="location.href='product-detail.html'"><div class="rec-img">💄</div><div class="rec-body"><div class="rec-name">롬앤 쥬시래스팅틴트</div><div class="rec-price">11,200원 <span class="rec-disc">-38%</span></div></div></div>
+      <div class="rec-card" onclick="location.href='product-detail.html'"><div class="rec-img">🌿</div><div class="rec-body"><div class="rec-name">이니스프리 그린티 세럼</div><div class="rec-price">22,800원 <span class="rec-disc">-40%</span></div></div></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

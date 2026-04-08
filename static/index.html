@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GUGU. - 인플루언서 공구 플랫폼</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Bebas+Neue&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0A0A0A;
+  --surface:#141414;
+  --surface2:#1C1C1C;
+  --border:#2A2A2A;
+  --accent:#FF3B3B;
+  --accent2:#FF8A00;
+  --text:#F5F5F5;
+  --muted:#888;
+}
+body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif;min-height:100vh;font-size:14px}
+
+.wrap{max-width:1100px;margin:0 auto;padding:0 32px}
+
+/* NAV */
+nav{background:rgba(10,10,10,0.97);border-bottom:1px solid var(--border);padding:0 32px;position:sticky;top:0;z-index:100;backdrop-filter:blur(10px)}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:20px;height:56px}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:2px;color:var(--text);flex-shrink:0}
+.logo span{color:var(--accent)}
+.nav-tabs{display:flex;gap:2px}
+.nav-tab{padding:5px 12px;border-radius:6px;font-size:13px;color:var(--muted);cursor:pointer;border:none;background:none;font-family:inherit;white-space:nowrap;transition:.15s}
+.nav-tab:hover{color:var(--text);background:var(--surface2)}
+.nav-tab.active{color:var(--text);background:var(--surface2)}
+.nav-right{display:flex;align-items:center;gap:10px;margin-left:auto;flex-shrink:0}
+.search-box{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:7px 12px;display:flex;align-items:center;gap:7px;width:180px}
+.search-box input{background:none;border:none;outline:none;color:var(--text);font-size:13px;font-family:inherit;width:100%}
+.search-box input::placeholder{color:var(--muted)}
+.btn-login{padding:6px 14px;border-radius:6px;border:1px solid var(--border);background:none;color:var(--text);font-size:13px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.btn-join{padding:6px 14px;border-radius:6px;border:none;background:var(--accent);color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap}
+
+/* HERO */
+.hero{padding:40px 0 32px}
+.hero-inner{display:grid;grid-template-columns:1fr 300px;gap:40px;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,59,59,0.12);border:1px solid rgba(255,59,59,0.3);border-radius:20px;padding:4px 12px;font-size:12px;color:var(--accent);margin-bottom:16px}
+.hero-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 1.5s infinite;flex-shrink:0}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+h1{font-size:40px;font-weight:700;line-height:1.15;letter-spacing:-1px;margin-bottom:12px}
+h1 em{color:var(--accent);font-style:normal}
+.hero-sub{color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:24px}
+.hero-stats{display:flex;gap:24px}
+.hero-stat .num{font-size:20px;font-weight:700}
+.hero-stat .lbl{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* HERO CARD */
+.hero-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.hero-card-img{height:150px;background:linear-gradient(135deg,#1a0a0a,#2a1010);display:flex;align-items:center;justify-content:center;font-size:50px}
+.hero-card-body{padding:14px}
+.influencer-row{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0}
+.inf-name{font-size:13px;font-weight:600}
+.inf-sub{font-size:11px;color:var(--muted)}
+.inf-badge{margin-left:auto;background:rgba(255,138,0,0.15);border:1px solid rgba(255,138,0,0.3);color:var(--accent2);font-size:10px;padding:2px 7px;border-radius:4px;white-space:nowrap}
+.product-name{font-size:13px;font-weight:600;margin-bottom:8px}
+.price-row{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.price-orig{font-size:12px;color:var(--muted);text-decoration:line-through}
+.price-sale{font-size:20px;font-weight:700;color:var(--accent)}
+.disc-tag{background:var(--accent);color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px}
+.progress-wrap{margin-bottom:10px}
+.progress-label{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:4px}
+.progress-bar{height:3px;background:var(--border);border-radius:2px}
+.progress-fill{height:100%;width:73%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:2px}
+.btn-buy{width:100%;padding:10px;border-radius:8px;border:none;background:var(--accent);color:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+.timer{display:flex;align-items:center;justify-content:center;gap:4px;font-size:11px;color:var(--muted);margin-top:7px}
+.timer span{background:var(--surface2);border-radius:4px;padding:2px 5px;font-weight:600;color:var(--text);font-size:12px}
+
+/* SECTION */
+.section{padding:28px 0}
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.section-title{font-size:17px;font-weight:700}
+.section-more{font-size:13px;color:var(--muted);cursor:pointer}
+.section-more:hover{color:var(--text)}
+
+/* INF STRIP */
+.inf-strip{display:flex;gap:20px;overflow-x:auto;padding-bottom:4px}
+.inf-strip::-webkit-scrollbar{display:none}
+.inf-chip{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer}
+.inf-chip-avatar{width:54px;height:54px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;background:var(--surface);transition:.2s;position:relative;color:var(--text)}
+.inf-chip.live .inf-chip-avatar{border-color:var(--accent)}
+.live-dot{position:absolute;bottom:1px;right:1px;width:11px;height:11px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+.inf-chip-name{font-size:11px;color:var(--muted);text-align:center;white-space:nowrap}
+.inf-chip.active .inf-chip-name,.inf-chip:hover .inf-chip-name{color:var(--text)}
+.inf-chip.active .inf-chip-avatar,.inf-chip:hover .inf-chip-avatar{border-color:var(--accent);background:rgba(255,59,59,0.08)}
+
+/* CAT TABS */
+.cat-tabs{display:flex;gap:7px;margin-bottom:20px;flex-wrap:wrap}
+.cat-tab{padding:6px 14px;border-radius:20px;font-size:12px;cursor:pointer;border:1px solid var(--border);background:none;color:var(--muted);font-family:inherit;transition:.2s;white-space:nowrap}
+.cat-tab:hover{border-color:var(--muted);color:var(--text)}
+.cat-tab.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+
+/* PRODUCT GRID */
+.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.product-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .2s,border-color .2s}
+.product-card:hover{transform:translateY(-3px);border-color:#444}
+.product-card-img{height:170px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:44px;position:relative}
+.product-card-img .badge{position:absolute;top:8px;left:8px;background:var(--accent);color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px}
+.product-card-img .badge.end{background:var(--surface2);color:var(--muted);border:1px solid var(--border)}
+.product-card-body{padding:12px}
+.pc-inf{display:flex;align-items:center;gap:5px;margin-bottom:7px}
+.pc-av{width:20px;height:20px;border-radius:50%;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0}
+.pc-inf-name{font-size:11px;color:var(--muted)}
+.pc-name{font-size:13px;font-weight:600;margin-bottom:7px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:36px}
+.pc-price-row{display:flex;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.pc-orig{font-size:11px;color:var(--muted);text-decoration:line-through}
+.pc-sale{font-size:16px;font-weight:700}
+.pc-disc{font-size:11px;font-weight:700;color:var(--accent)}
+.pc-bar{height:3px;background:var(--border);border-radius:2px;margin-bottom:5px}
+.pc-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.pc-meta{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+
+/* BANNER */
+.banner{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px 28px;display:flex;align-items:center;justify-content:space-between;margin-bottom:32px}
+.banner-left .banner-tag{display:inline-block;background:rgba(255,138,0,0.15);border:1px solid rgba(255,138,0,0.3);color:var(--accent2);font-size:10px;font-weight:700;padding:2px 9px;border-radius:4px;margin-bottom:8px;letter-spacing:1px}
+.banner-left h2{font-size:24px;font-weight:700;line-height:1.2;margin-bottom:6px}
+.banner-left p{font-size:13px;color:var(--muted)}
+.banner-right{display:flex;gap:20px;align-items:center}
+.banner-num{text-align:center}
+.banner-num .n{font-size:38px;font-weight:700;font-family:'Bebas Neue',sans-serif;letter-spacing:2px;line-height:1}
+.banner-num .n.r{color:var(--accent)}
+.banner-num .n.o{color:var(--accent2)}
+.banner-num .u{font-size:11px;color:var(--muted);margin-top:2px}
+.banner-div{width:1px;height:48px;background:var(--border)}
+
+/* FLASH */
+.flash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.flash-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px;display:flex;gap:12px;cursor:pointer;transition:.2s}
+.flash-card:hover{border-color:#444}
+.flash-img{width:72px;height:72px;border-radius:8px;background:var(--surface2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:32px}
+.flash-info{flex:1;min-width:0}
+.flash-name{font-size:13px;font-weight:600;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flash-inf{font-size:11px;color:var(--muted);margin-bottom:5px}
+.flash-price-row{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.flash-orig{font-size:11px;color:var(--muted);text-decoration:line-through}
+.flash-sale{font-size:15px;font-weight:700;color:var(--accent)}
+.flash-disc{font-size:11px;font-weight:700;color:var(--accent)}
+.flash-prog{height:3px;background:var(--border);border-radius:2px;margin-bottom:3px}
+.flash-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.flash-meta{font-size:11px;color:var(--muted)}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:20px 32px;margin-top:16px}
+.footer-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px}
+.footer-logo span{color:var(--accent)}
+.footer-links{display:flex;gap:18px}
+.footer-links a{font-size:12px;color:var(--muted);text-decoration:none}
+.footer-copy{font-size:11px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">GUGU<span>.</span></div>
+    <div class="nav-tabs">
+      <button class="nav-tab active">전체</button>
+      <button class="nav-tab">뷰티</button>
+      <button class="nav-tab">패션</button>
+      <button class="nav-tab">푸드</button>
+      <button class="nav-tab">라이프</button>
+      <button class="nav-tab">피트니스</button>
+      <button class="nav-tab">테크</button>
+    </div>
+    <div class="nav-right">
+      <div class="search-box">
+        <span style="color:var(--muted);font-size:14px">⌕</span>
+        <input type="text" placeholder="인플루언서, 상품 검색">
+      </div>
+      <button class="btn-login">로그인</button>
+      <button class="btn-join">회원가입</button>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="hero-badge"><span class="dot"></span> 지금 23개 공구 진행 중</div>
+        <h1>내가 믿는<br>인플루언서의<br><em>특가 공구</em></h1>
+        <p class="hero-sub">팔로우하는 인플루언서의 공동구매를<br>한 곳에서. 놓치지 않게.</p>
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="num">1,240+</div><div class="lbl">인플루언서</div></div>
+          <div class="hero-stat"><div class="num">48,000+</div><div class="lbl">진행된 공구</div></div>
+          <div class="hero-stat"><div class="num">최대 72%</div><div class="lbl">할인율</div></div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-card">
+          <div class="hero-card-img">🎁</div>
+          <div class="hero-card-body">
+            <div class="influencer-row">
+              <div class="avatar">지</div>
+              <div>
+                <div class="inf-name">지민뷰티</div>
+                <div class="inf-sub">팔로워 89.2만</div>
+              </div>
+              <div class="inf-badge">HOT</div>
+            </div>
+            <div class="product-name">닥터자르트 시카페어 크림 50ml</div>
+            <div class="price-row">
+              <span class="price-orig">52,000원</span>
+              <span class="price-sale">31,900원</span>
+              <span class="disc-tag">-38%</span>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-label"><span>참여 4,812명</span><span>마감까지 27%</span></div>
+              <div class="progress-bar"><div class="progress-fill"></div></div>
+            </div>
+            <button class="btn-buy">지금 참여하기</button>
+            <div class="timer">종료까지 <span id="t-h">02</span>:<span id="t-m">14</span>:<span id="t-s">38</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">지금 공구 중인 인플루언서</div>
+      <div class="section-more">전체보기 →</div>
+    </div>
+    <div class="inf-strip">
+      <div class="inf-chip live active">
+        <div class="inf-chip-avatar" style="border-color:var(--accent);background:rgba(255,59,59,0.1)">지<div class="live-dot"></div></div>
+        <div class="inf-chip-name" style="color:var(--accent)">지민뷰티</div>
+      </div>
+      <div class="inf-chip live">
+        <div class="inf-chip-avatar" style="border-color:var(--accent);background:rgba(255,59,59,0.1)">효<div class="live-dot"></div></div>
+        <div class="inf-chip-name">효리핏</div>
+      </div>
+      <div class="inf-chip"><div class="inf-chip-avatar">수</div><div class="inf-chip-name">수진스타일</div></div>
+      <div class="inf-chip"><div class="inf-chip-avatar">민</div><div class="inf-chip-name">민준푸드</div></div>
+      <div class="inf-chip"><div class="inf-chip-avatar">채</div><div class="inf-chip-name">채링이</div></div>
+      <div class="inf-chip"><div class="inf-chip-avatar">나</div><div class="inf-chip-name">나리하우스</div></div>
+      <div class="inf-chip"><div class="inf-chip-avatar">우</div><div class="inf-chip-name">우주맛집</div></div>
+      <div class="inf-chip"><div class="inf-chip-avatar">제</div><div class="inf-chip-name">제나핏</div></div>
+      <div class="inf-chip"><div class="inf-chip-avatar">하</div><div class="inf-chip-name">하루뷰티</div></div>
+      <div class="inf-chip"><div class="inf-chip-avatar">이</div><div class="inf-chip-name">이루미</div></div>
+    </div>
+  </div>
+
+  <div class="banner">
+    <div class="banner-left">
+      <div class="banner-tag">TODAY ONLY</div>
+      <h2>오늘만 이 가격<br>24시간 한정 특가</h2>
+      <p>자정이 되면 가격이 올라갑니다</p>
+    </div>
+    <div class="banner-right">
+      <div class="banner-num"><div class="n r" id="hr">08</div><div class="u">시간</div></div>
+      <div class="banner-div"></div>
+      <div class="banner-num"><div class="n o" id="mn">43</div><div class="u">분</div></div>
+      <div class="banner-div"></div>
+      <div class="banner-num"><div class="n" id="sc">21</div><div class="u">초</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">지금 핫한 공구</div>
+      <div class="section-more">전체보기 →</div>
+    </div>
+    <div class="cat-tabs">
+      <button class="cat-tab active">전체</button>
+      <button class="cat-tab">뷰티</button>
+      <button class="cat-tab">패션</button>
+      <button class="cat-tab">푸드</button>
+      <button class="cat-tab">라이프</button>
+      <button class="cat-tab">피트니스</button>
+    </div>
+    <div class="product-grid">
+      <div class="product-card">
+        <div class="product-card-img">💄<div class="badge">마감임박</div></div>
+        <div class="product-card-body">
+          <div class="pc-inf"><div class="pc-av" style="background:#e83e8c">지</div><span class="pc-inf-name">지민뷰티</span></div>
+          <div class="pc-name">롬앤 쥬시래스팅틴트 전색상</div>
+          <div class="pc-price-row"><span class="pc-orig">18,000원</span><span class="pc-sale">11,200원</span><span class="pc-disc">-38%</span></div>
+          <div class="pc-bar"><div class="pc-fill" style="width:89%"></div></div>
+          <div class="pc-meta"><span>3,291명</span><span>11% 남음</span></div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-card-img">👟</div>
+        <div class="product-card-body">
+          <div class="pc-inf"><div class="pc-av" style="background:#6f42c1">수</div><span class="pc-inf-name">수진스타일</span></div>
+          <div class="pc-name">나이키 에어포스1 로우 화이트 공동구매</div>
+          <div class="pc-price-row"><span class="pc-orig">119,000원</span><span class="pc-sale">79,000원</span><span class="pc-disc">-34%</span></div>
+          <div class="pc-bar"><div class="pc-fill" style="width:55%"></div></div>
+          <div class="pc-meta"><span>1,847명</span><span>45% 남음</span></div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-card-img">🥗</div>
+        <div class="product-card-body">
+          <div class="pc-inf"><div class="pc-av" style="background:#28a745">민</div><span class="pc-inf-name">민준푸드</span></div>
+          <div class="pc-name">프리미엄 샐러드 밀키트 5종 세트</div>
+          <div class="pc-price-row"><span class="pc-orig">48,000원</span><span class="pc-sale">29,800원</span><span class="pc-disc">-38%</span></div>
+          <div class="pc-bar"><div class="pc-fill" style="width:67%"></div></div>
+          <div class="pc-meta"><span>2,108명</span><span>33% 남음</span></div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-card-img">🏋️<div class="badge end">종료예정</div></div>
+        <div class="product-card-body">
+          <div class="pc-inf"><div class="pc-av" style="background:#fd7e14">효</div><span class="pc-inf-name">효리핏</span></div>
+          <div class="pc-name">마이프로틴 임팩트 웨이 프로틴 2.5kg</div>
+          <div class="pc-price-row"><span class="pc-orig">89,000원</span><span class="pc-sale">52,000원</span><span class="pc-disc">-42%</span></div>
+          <div class="pc-bar"><div class="pc-fill" style="width:92%"></div></div>
+          <div class="pc-meta"><span>5,430명</span><span>8% 남음</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">⚡ 오늘 마감 특가</div>
+      <div class="section-more">전체보기 →</div>
+    </div>
+    <div class="flash-grid">
+      <div class="flash-card">
+        <div class="flash-img">🧴</div>
+        <div class="flash-info">
+          <div class="flash-name">이니스프리 그린티 세럼 80ml</div>
+          <div class="flash-inf">채링이 · 팔로워 42만</div>
+          <div class="flash-price-row"><span class="flash-orig">35,000원</span><span class="flash-sale">21,500원</span><span class="flash-disc">-38%</span></div>
+          <div class="flash-prog"><div class="flash-fill" style="width:78%"></div></div>
+          <div class="flash-meta">2,341명 · 22% 남음</div>
+        </div>
+      </div>
+      <div class="flash-card">
+        <div class="flash-img">🍵</div>
+        <div class="flash-info">
+          <div class="flash-name">유기농 말차 파우더 100g 2+1</div>
+          <div class="flash-inf">우주맛집 · 팔로워 28만</div>
+          <div class="flash-price-row"><span class="flash-orig">28,000원</span><span class="flash-sale">15,900원</span><span class="flash-disc">-43%</span></div>
+          <div class="flash-prog"><div class="flash-fill" style="width:61%"></div></div>
+          <div class="flash-meta">891명 · 39% 남음</div>
+        </div>
+      </div>
+      <div class="flash-card">
+        <div class="flash-img">🕯️</div>
+        <div class="flash-info">
+          <div class="flash-name">핸드메이드 소이캔들 3종 세트</div>
+          <div class="flash-inf">나리하우스 · 팔로워 19만</div>
+          <div class="flash-price-row"><span class="flash-orig">42,000원</span><span class="flash-sale">27,000원</span><span class="flash-disc">-35%</span></div>
+          <div class="flash-prog"><div class="flash-fill" style="width:44%"></div></div>
+          <div class="flash-meta">456명 · 56% 남음</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">GUGU<span>.</span></div>
+    <div class="footer-links">
+      <a href="#">이용약관</a>
+      <a href="#">개인정보처리방침</a>
+      <a href="#">인플루언서 신청</a>
+      <a href="#">고객센터</a>
+    </div>
+    <div class="footer-copy">© 2026 GUGU. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+let total = 8*3600+43*60+21;
+function tick(){
+  total--;if(total<0)total=86400;
+  const h=Math.floor(total/3600),m=Math.floor((total%3600)/60),s=total%60;
+  document.getElementById('hr').textContent=String(h).padStart(2,'0');
+  document.getElementById('mn').textContent=String(m).padStart(2,'0');
+  document.getElementById('sc').textContent=String(s).padStart(2,'0');
+}
+setInterval(tick,1000);
+document.querySelectorAll('.nav-tab').forEach(t=>t.addEventListener('click',function(){document.querySelectorAll('.nav-tab').forEach(x=>x.classList.remove('active'));this.classList.add('active')}));
+document.querySelectorAll('.cat-tab').forEach(t=>t.addEventListener('click',function(){document.querySelectorAll('.cat-tab').forEach(x=>x.classList.remove('active'));this.classList.add('active')}));
+document.querySelectorAll('.inf-chip').forEach(t=>t.addEventListener('click',function(){document.querySelectorAll('.inf-chip').forEach(x=>x.classList.remove('active'));this.classList.add('active')}));
+</script>
+</body>
+</html>

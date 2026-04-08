@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GUGU. — 새 공구 열기</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Bebas+Neue&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0A0A0A;--surface:#141414;--surface2:#1C1C1C;--border:#2A2A2A;--accent:#FF3B3B;--accent2:#FF8A00;--green:#22c55e;--text:#F5F5F5;--muted:#888}
+body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif;font-size:14px}
+nav{background:rgba(10,10,10,0.97);border-bottom:1px solid var(--border);padding:0 24px;position:sticky;top:0;z-index:100}
+.nav-inner{max-width:1400px;margin:0 auto;display:flex;align-items:center;gap:16px;height:56px}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:2px}
+.logo span{color:var(--accent)}
+.nav-badge{background:rgba(255,59,59,0.12);border:1px solid rgba(255,59,59,0.25);color:var(--accent);font-size:10px;padding:2px 8px;border-radius:4px;font-weight:600}
+.nav-right{display:flex;align-items:center;gap:12px;margin-left:auto}
+.nav-av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff}
+.nav-name{font-size:13px;font-weight:500}
+.wrap{max-width:860px;margin:0 auto;padding:36px 24px}
+.steps{display:flex;align-items:center;gap:0;margin-bottom:36px}
+.step{display:flex;align-items:center;gap:10px;flex:1}
+.step-circle{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.step.done .step-circle{background:var(--green);color:#fff}
+.step.active .step-circle{background:var(--accent);color:#fff}
+.step.idle .step-circle{background:var(--surface2);color:var(--muted);border:1px solid var(--border)}
+.step-label{font-size:12px;font-weight:500}
+.step.active .step-label{color:var(--text)}
+.step.idle .step-label{color:var(--muted)}
+.step.done .step-label{color:var(--green)}
+.step-line{flex:1;height:1px;background:var(--border);margin:0 8px}
+.step-line.done{background:var(--green)}
+.section{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:16px}
+.section-title{font-size:15px;font-weight:700;margin-bottom:18px;display:flex;align-items:center;gap:8px}
+.section-title .num{width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group.full{grid-column:1/-1}
+.form-label{font-size:12px;color:var(--muted);font-weight:500}
+.form-label .req{color:var(--accent)}
+.form-input{padding:10px 14px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:14px;font-family:inherit;outline:none;transition:.2s}
+.form-input:focus{border-color:var(--accent)}
+.form-input::placeholder{color:var(--muted)}
+.form-select{padding:10px 14px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:14px;font-family:inherit;outline:none;appearance:none;cursor:pointer}
+.form-hint{font-size:11px;color:var(--muted);margin-top:2px}
+.img-upload{border:1.5px dashed var(--border);border-radius:10px;padding:28px;text-align:center;cursor:pointer;transition:.2s;grid-column:1/-1}
+.img-upload:hover{border-color:var(--accent);background:rgba(255,59,59,0.03)}
+.img-upload-icon{font-size:28px;margin-bottom:8px}
+.img-upload-text{font-size:13px;color:var(--muted)}
+.img-upload-text strong{color:var(--accent)}
+.price-calc{background:var(--surface2);border-radius:10px;padding:16px;margin-top:4px;display:none}
+.calc-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px}
+.calc-row:last-child{margin-bottom:0;padding-top:8px;border-top:1px solid var(--border);font-weight:700;font-size:14px}
+.calc-row .k{color:var(--muted)}
+.calc-row .v.green{color:var(--green)}
+.calc-row .v.red{color:var(--accent)}
+.period-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.period-opt{padding:10px;border-radius:8px;border:1px solid var(--border);background:none;color:var(--muted);font-size:13px;cursor:pointer;font-family:inherit;text-align:center;transition:.2s}
+.period-opt:hover{border-color:var(--muted);color:var(--text)}
+.period-opt.active{border-color:var(--accent);color:var(--accent);background:rgba(255,59,59,0.08);font-weight:600}
+.preview-card{background:var(--surface2);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.preview-img{height:160px;background:linear-gradient(135deg,#1a0505,#2a1010);display:flex;align-items:center;justify-content:center;font-size:56px}
+.preview-body{padding:14px}
+.preview-inf{font-size:11px;color:var(--muted);margin-bottom:4px}
+.preview-name{font-size:14px;font-weight:600;margin-bottom:8px}
+.preview-price-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.preview-orig{font-size:12px;color:var(--muted);text-decoration:line-through}
+.preview-sale{font-size:18px;font-weight:700;color:var(--accent)}
+.preview-disc{background:var(--accent);color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:3px;display:none}
+.preview-bar{height:4px;background:var(--border);border-radius:2px;margin-bottom:4px}
+.preview-fill{height:100%;width:0%;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.preview-meta{font-size:11px;color:var(--muted);display:flex;justify-content:space-between}
+.bottom-cta{display:flex;align-items:center;justify-content:space-between;margin-top:24px}
+.btn-back{padding:12px 24px;border-radius:10px;border:1px solid var(--border);background:none;color:var(--text);font-size:14px;cursor:pointer;font-family:inherit}
+.btn-next{padding:12px 32px;border-radius:10px;border:none;background:var(--accent);color:#fff;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+.btn-next:hover{background:#e63535}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <div class="logo">GUGU<span>.</span></div>
+    <span class="nav-badge">인플루언서</span>
+    <div class="nav-right">
+      <div class="nav-av">지</div>
+      <div class="nav-name">지민뷰티</div>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div style="margin-bottom:28px">
+    <div style="font-size:22px;font-weight:700;margin-bottom:4px">새 공구 열기</div>
+    <div style="font-size:14px;color:var(--muted)">제품 정보를 입력하면 나머지는 GUGU가 처리해드려요</div>
+  </div>
+
+  <div class="steps">
+    <div class="step active"><div class="step-circle">1</div><div class="step-label">제품 정보</div></div>
+    <div class="step-line"></div>
+    <div class="step idle"><div class="step-circle">2</div><div class="step-label">가격 설정</div></div>
+    <div class="step-line"></div>
+    <div class="step idle"><div class="step-circle">3</div><div class="step-label">공구 기간</div></div>
+    <div class="step-line"></div>
+    <div class="step idle"><div class="step-circle">4</div><div class="step-label">최종 확인</div></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 280px;gap:20px">
+    <div>
+      <div class="section">
+        <div class="section-title"><span class="num">1</span>제품 기본 정보</div>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label class="form-label">제품명 <span class="req">*</span></label>
+            <input class="form-input" type="text" placeholder="예: 닥터자르트 시카페어 크림 50ml" id="pname" oninput="updatePreview()">
+          </div>
+          <div class="form-group">
+            <label class="form-label">카테고리 <span class="req">*</span></label>
+            <select class="form-select">
+              <option>카테고리 선택</option>
+              <option selected>뷰티 · 스킨케어</option>
+              <option>뷰티 · 메이크업</option>
+              <option>패션</option>
+              <option>푸드</option>
+              <option>라이프</option>
+              <option>피트니스</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">브랜드명</label>
+            <input class="form-input" type="text" placeholder="예: 닥터자르트">
+          </div>
+          <div class="form-group full">
+            <label class="form-label">제품 한줄 소개 <span class="req">*</span></label>
+            <input class="form-input" type="text" placeholder="팔로워들에게 보여질 한줄 소개" id="pdesc">
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="num">2</span>제품 이미지</div>
+        <div class="form-grid">
+          <div class="img-upload">
+            <div class="img-upload-icon">📸</div>
+            <div class="img-upload-text"><strong>클릭해서 업로드</strong> 또는 드래그앤드롭<br>본사 상품 이미지 URL 입력도 가능해요</div>
+          </div>
+          <div class="form-group full">
+            <label class="form-label">또는 이미지 URL 직접 입력</label>
+            <input class="form-input" type="text" placeholder="https://...">
+            <div class="form-hint">본사 공식 이미지 URL을 넣으면 자동으로 가져와요</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="num">3</span>가격 설정</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">정가 <span class="req">*</span></label>
+            <input class="form-input" type="number" placeholder="52000" id="origprice" oninput="calcPrice()">
+          </div>
+          <div class="form-group">
+            <label class="form-label">공구가 <span class="req">*</span></label>
+            <input class="form-input" type="number" placeholder="31900" id="saleprice" oninput="calcPrice()">
+          </div>
+        </div>
+        <div class="price-calc" id="priceCalc">
+          <div class="calc-row"><span class="k">정가</span><span class="v" id="c-orig">-</span></div>
+          <div class="calc-row"><span class="k">공구가</span><span class="v" id="c-sale">-</span></div>
+          <div class="calc-row"><span class="k">할인율</span><span class="v green" id="c-disc">-</span></div>
+          <div class="calc-row"><span class="k">GUGU 수수료 (5%)</span><span class="v red" id="c-fee">-</span></div>
+          <div class="calc-row"><span class="k">건당 순수익</span><span class="v green" id="c-net">-</span></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="num">4</span>공구 기간</div>
+        <div class="period-grid">
+          <button class="period-opt" onclick="setPeriod(this)">3일</button>
+          <button class="period-opt active" onclick="setPeriod(this)">5일</button>
+          <button class="period-opt" onclick="setPeriod(this)">7일</button>
+          <button class="period-opt" onclick="setPeriod(this)">직접 입력</button>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">시작일 <span class="req">*</span></label>
+            <input class="form-input" type="date" value="2026-04-10">
+          </div>
+          <div class="form-group">
+            <label class="form-label">목표 참여자 수</label>
+            <input class="form-input" type="number" placeholder="5000" id="target" oninput="updatePreview()">
+            <div class="form-hint">미달 시에도 공구는 진행돼요</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="position:sticky;top:76px;height:fit-content">
+      <div style="font-size:12px;color:var(--muted);margin-bottom:10px;font-weight:500">미리보기</div>
+      <div class="preview-card">
+        <div class="preview-img">🛍️</div>
+        <div class="preview-body">
+          <div class="preview-inf">지민뷰티 공구</div>
+          <div class="preview-name" id="prevName">제품명을 입력해주세요</div>
+          <div class="preview-price-row">
+            <span class="preview-orig" id="prevOrig">-</span>
+            <span class="preview-sale" id="prevSale">-</span>
+            <span class="preview-disc" id="prevDisc">-</span>
+          </div>
+          <div class="preview-bar"><div class="preview-fill"></div></div>
+          <div class="preview-meta"><span id="prevTarget">0명 참여</span><span>0% 달성</span></div>
+        </div>
+      </div>
+      <div style="margin-top:12px;padding:12px;background:rgba(255,59,59,0.06);border:1px solid rgba(255,59,59,0.2);border-radius:8px">
+        <div style="font-size:11px;color:var(--accent);font-weight:600;margin-bottom:6px">💡 GUGU가 해드리는 것</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.7">✓ 공구 페이지 자동 생성<br>✓ 주문 취합 & 정산 자동화<br>✓ 배송 관리 대행<br>✓ CS 1차 응대</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-cta">
+    <button class="btn-back" onclick="location.href='influencer-dashboard.html'">← 대시보드로</button>
+    <button class="btn-next">다음 단계 →</button>
+  </div>
+</div>
+
+<script>
+function updatePreview(){
+  const n=document.getElementById('pname').value;
+  document.getElementById('prevName').textContent=n||'제품명을 입력해주세요';
+  const t=document.getElementById('target')?.value;
+  if(t) document.getElementById('prevTarget').textContent=`목표 ${Number(t).toLocaleString()}명`;
+}
+function calcPrice(){
+  const o=Number(document.getElementById('origprice').value);
+  const s=Number(document.getElementById('saleprice').value);
+  const calc=document.getElementById('priceCalc');
+  if(o&&s){
+    calc.style.display='block';
+    const disc=Math.round((1-s/o)*100);
+    const fee=Math.round(s*0.05);
+    const net=s-fee;
+    document.getElementById('c-orig').textContent=o.toLocaleString()+'원';
+    document.getElementById('c-sale').textContent=s.toLocaleString()+'원';
+    document.getElementById('c-disc').textContent='-'+disc+'%';
+    document.getElementById('c-fee').textContent='-'+fee.toLocaleString()+'원';
+    document.getElementById('c-net').textContent=net.toLocaleString()+'원';
+    document.getElementById('prevOrig').textContent=o.toLocaleString()+'원';
+    document.getElementById('prevSale').textContent=s.toLocaleString()+'원';
+    const d=document.getElementById('prevDisc');
+    d.style.display='inline';d.textContent='-'+disc+'%';
+  } else { calc.style.display='none' }
+}
+function setPeriod(el){document.querySelectorAll('.period-opt').forEach(x=>x.classList.remove('active'));el.classList.add('active')}
+</script>
+</body>
+</html>
